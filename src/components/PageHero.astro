@@ -110,10 +110,10 @@ const hasAside = Astro.slots.has('default');
   }
 
   .ph__title {
-    font-weight: 300;
+    font-weight: 400;
     font-size: var(--step-display);
     line-height: 1;
-    letter-spacing: -0.055em;
+    letter-spacing: -0.05em;
     max-width: 12ch;
     overflow-wrap: anywhere;
     hyphens: auto;
@@ -145,7 +145,7 @@ const hasAside = Astro.slots.has('default');
      даёт ему мягкое появление). */
   @media (prefers-reduced-motion: no-preference) {
     .ph__aside {
-      animation: ph-in 0.6s var(--ease-out) 0.1s backwards;
+      animation: ph-in var(--dur-enter) var(--ease-out) backwards;
     }
   }
 

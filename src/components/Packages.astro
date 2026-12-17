@@ -1,14 +1,4 @@
 ---
-/**
- * «Пакеты и цены» на главной: одна секция вместо отдельных «Что я делаю» и «Цены».
- * Короткое пояснение к каждому пакету, срок и цена; цвета — как на странице услуг:
- * START — белый, BUSINESS — синий, PREMIUM — тёмный. Данные — src/config/pricing.ts.
- *
- * На компьютере одна карточка «большая»: шире соседей, крупнее и с тремя пунктами состава.
- * По умолчанию это рекомендуемый BUSINESS; если курсор задержался на другой карточке (или на ней
- * фокус с клавиатуры), большой становится она, а BUSINESS — обычной. Курсор ушёл — большим снова BUSINESS.
- * На телефоне и планшете карточки идут друг под другом, как раньше, без смены размера.
- */
 import Icon from './Icon.astro';
 import SectionHead from './SectionHead.astro';
 import { plans, formatPrice, pricingConfirmed } from '@/config/pricing';
@@ -26,19 +16,12 @@ const rows = plans;
     {
       rows.map((p) => (
         <li class:list={['pk__row', `pk__row--${p.id}`, { 'pk__row--featured': p.id === 'business' }]}>
-          {/* Строка метки раскрывается у большой карточки; у START и PREMIUM она пустая того же
-              размера — большая карточка одной высоты, какой бы она ни была. */}
-          <div class="pk__flag" aria-hidden={p.id === 'business' ? undefined : 'true'}>
-            <p class:list={['pk__badge', { 'pk__badge--ghost': p.id !== 'business' }]}>Рекомендую</p>
-          </div>
           <div class="pk__head">
             <div class="pk__title">
               <h3 class="pk__name">{p.name}</h3>
-              {/* На телефоне и планшете метка стоит рядом с названием; на компьютере — строкой выше. */}
-              {p.id === 'business' && <p class="pk__badge pk__badge--inline">Рекомендую</p>}
+              {p.id === 'business' && <p class="pk__badge">Рекомендую</p>}
             </div>
             <p class="pk__types">{p.short}</p>
-            {/* Пункты состава видны у большой карточки (только на компьютере). */}
             <div class="pk__more">
               <ul class="pk__points">
                 {p.highlights.slice(0, 3).map((item) => (
@@ -74,8 +57,7 @@ const rows = plans;
 </section>
 
 <style>
-  /* Три гарантии — одна строка под карточками, последняя строка раздела. Не привязана к колонкам
-     карточек: они меняют ширину при наведении, а строка стоит на месте. */
+
   .pk__terms {
     display: flex;
     flex-wrap: wrap;
@@ -101,12 +83,12 @@ const rows = plans;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 12px;
+    gap: 8px;
   }
 
   /* Метка рекомендуемого пакета: белая пилюля с синим текстом на синей карточке (контраст выше 4,5:1). */
   .pk__badge {
-    padding: 5px 12px;
+    padding: 5px 9px;
     border-radius: var(--radius-pill);
     background: var(--paper);
     color: var(--accent-text);
@@ -128,8 +110,8 @@ const rows = plans;
     flex-direction: column;
     justify-content: space-between;
     min-width: 0;
-    gap: 32px;
-    padding: clamp(24px, 2.4vw, 36px);
+    gap: 24px;
+    padding: clamp(20px, 2vw, 32px);
     border-radius: var(--radius-lg);
     background: var(--paper);
   }
@@ -162,8 +144,8 @@ const rows = plans;
   }
 
   .pk__name {
-    font-weight: 300;
-    font-size: var(--fs-4);
+    font-weight: 400;
+    font-size: var(--plan-name);
     line-height: 1;
     letter-spacing: -0.05em;
   }
@@ -202,8 +184,8 @@ const rows = plans;
 
   .pk__price {
     font-family: var(--font-head);
-    font-weight: 300;
-    font-size: var(--fs-4);
+    font-weight: 400;
+    font-size: var(--plan-price);
     letter-spacing: -0.045em;
     white-space: nowrap;
     line-height: 1;
@@ -214,9 +196,8 @@ const rows = plans;
     letter-spacing: 0;
   }
 
-  /* Кнопка по размеру подписи: при смене ширины карточек она не растягивается. */
   .pk__cta {
-    justify-self: start;
+    justify-self: stretch;
     min-height: 52px;
     padding-inline: 28px;
   }
@@ -244,9 +225,9 @@ const rows = plans;
     .pk__row {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 28px;
+      gap: 20px;
       align-items: start;
-      padding: 28px 24px;
+      padding: 24px clamp(18px, 5vw, 28px);
     }
 
     .pk__offer {
@@ -286,181 +267,46 @@ const rows = plans;
     }
   }
 
-  /* Строка метки и пункты состава нужны только «большой» карточке на компьютере. */
-  .pk__flag,
-  .pk__more {
-    display: none;
+  .pk__points {
+    border-top: 1px solid var(--line);
+    list-style: none;
+    padding: 20px 0 0;
+    margin-top: 10px;
+    display: grid;
+    gap: 10px;
+    font-size: var(--fs-0);
+    line-height: 1.4;
   }
-
+  .pk__row:is(.pk__row--featured, .pk__row--premium) .pk__points {
+    border-color: rgb(255 255 255 / .24);
+  }
+  .pk__points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+  }
+  .pk__points :global(svg) {
+    flex: none;
+    margin-top: .2em;
+  }
+  .pk__row--start .pk__points :global(svg), .pk__terms :global(svg) {
+    color: var(--accent);
+  }
   @media (min-width: 1024px) {
-    .pk__badge--inline {
-      display: none;
-    }
+    .pk__types { min-height: 2.9em; }
+    .pk__terms { justify-content: center; }
+    .pk__title { min-height: 2.5rem; }
+    .pk__head { grid-template-rows: auto auto 1fr; }
   }
-
-  /* --- Компьютер: большая карточка и смена при наведении -------------------- */
-
-  @media (min-width: 1024px) {
-    /* Большая колонка в 1,24 раза шире соседних; карточки выровнены по центру, большая выступает
-       сверху и снизу. Ширина колонок и размеры внутри меняются пружиной; возврат к исходному
-       виду ждёт 140 мс — пока курсор пересекает зазор между карточками, ничего не дёргается.
-       Тень — только у большой карточки: она одна «поднята» над остальными. */
-    .pk__list {
-      --pk-dur: 560ms;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.24fr) minmax(0, 1fr);
-      align-items: center;
-      transition: grid-template-columns var(--pk-dur) var(--ease-spring) 140ms;
-    }
-
-    .pk__row {
-      --pk-price-small: var(--fs-4);
-      --pk-name: var(--fs-4);
-      --pk-price: var(--pk-price-small);
-      --pk-more: 0fr;
-      --pk-more-o: 0;
-      --pk-shadow: 0 0 0 transparent;
-      position: relative;
-      box-shadow: var(--pk-shadow);
-      transition: box-shadow var(--pk-dur) var(--ease-out) 140ms;
-    }
-
-    .pk__name {
-      font-size: var(--pk-name);
-      transition: font-size var(--pk-dur) var(--ease-spring) 140ms;
-    }
-
-    .pk__price {
-      font-size: var(--pk-price);
-      transition: font-size var(--pk-dur) var(--ease-spring) 140ms;
-    }
-
-    /* Описание — две строки у всех карточек: высота не скачет, когда меняется ширина. */
-    .pk__types {
-      min-height: 2.9em;
-    }
-
-    .pk__flag {
-      display: grid;
-      grid-template-rows: var(--pk-more);
-      opacity: var(--pk-more-o);
-      margin-bottom: -32px;
-      transition:
-        grid-template-rows var(--pk-dur) var(--ease-spring) 140ms,
-        opacity 420ms var(--ease-out) 140ms;
-    }
-
-    .pk__flag .pk__badge {
-      justify-self: start;
-      min-height: 0;
-      overflow: hidden;
-      margin-bottom: 32px;
-    }
-
-    .pk__badge--ghost {
-      visibility: hidden;
-    }
-
-    /* Пункты состава раскрываются по высоте (0fr → 1fr) и проявляются. */
-    .pk__more {
-      display: grid;
-      grid-template-rows: var(--pk-more);
-      opacity: var(--pk-more-o);
-      transition:
-        grid-template-rows var(--pk-dur) var(--ease-spring) 140ms,
-        opacity 420ms var(--ease-out) 140ms;
-    }
-
-    .pk__points {
-      display: grid;
-      gap: 10px;
-      min-height: 0;
-      overflow: hidden;
-      padding: 14px 0 0;
-      list-style: none;
-      font-size: var(--step-small);
-      line-height: 1.35;
-    }
-
-    .pk__points li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    /* Галочки — цветом второстепенного текста своей карточки, без синего. */
-    .pk__points :global(.icon) {
-      flex: none;
-      margin-top: 0.15em;
-      color: var(--muted);
-    }
-
-    .pk__row--business .pk__points :global(.icon) {
-      color: var(--on-accent-muted);
-    }
-
-    .pk__row--premium .pk__points :global(.icon) {
-      color: var(--night-muted);
-    }
-
-    /* Большая карточка: по умолчанию — рекомендуемая. */
-    .pk__row--featured {
-      --pk-name: clamp(2.75rem, 1rem + 3.2vw, 4rem);
-      --pk-price: clamp(2.5rem, 1rem + 2.6vw, 3.75rem);
-      --pk-more: 1fr;
-      --pk-more-o: 1;
-      --pk-shadow: var(--shadow-2);
-    }
+  @media (min-width: 650px) and (max-width: 1023px) {
+    .pk__head { grid-template-columns: 1fr 1fr; column-gap: var(--gap); align-content: start; }
+    .pk__more { grid-area: 1 / 2 / 3 / 3; }
+    .pk__points { margin: 0; padding: 0; border-top: 0; }
+    .pk__offer { display: flex; justify-content: space-between; align-items: center; }
   }
-
-  /* Узкий компьютер: у обычных карточек цена на шаг меньше. */
-  @media (min-width: 1024px) and (max-width: 1279px) {
-    .pk__row {
-      --pk-price-small: var(--fs-3);
-    }
+  @media (max-width: 649px) {
+    .pk__points { font-size: var(--step-small); gap: 6px; padding-top: 14px; margin-top: 6px; }
+    .pk__offer { gap: 10px; }
+    .pk__row { border-radius: var(--radius); }
   }
-
-  @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-    /* Курсор (или фокус) на другой карточке: она становится большой, BUSINESS — обычной.
-       Курсор должен задержаться на карточке --pk-intent: если мышь просто проходит мимо,
-       переход не успевает начаться и ничего не дёргается. Фокус с клавиатуры — сразу. */
-    .pk__list {
-      --pk-intent: 380ms;
-    }
-
-    .pk__list:has(> .pk__row:focus-within) {
-      --pk-intent: 0s;
-    }
-
-    .pk__list:has(> .pk__row:nth-child(1):is(:hover, :focus-within)) {
-      grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr) minmax(0, 1fr);
-      transition-delay: var(--pk-intent);
-    }
-
-    .pk__list:has(> .pk__row:nth-child(3):is(:hover, :focus-within)) {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.24fr);
-      transition-delay: var(--pk-intent);
-    }
-
-    .pk__row:is(:hover, :focus-within) {
-      --pk-name: clamp(2.75rem, 1rem + 3.2vw, 4rem);
-      --pk-price: clamp(2.5rem, 1rem + 2.6vw, 3.75rem);
-      --pk-more: 1fr;
-      --pk-more-o: 1;
-      --pk-shadow: var(--shadow-2);
-    }
-
-    .pk__list:has(> .pk__row:is(:hover, :focus-within)) .pk__row--featured:not(:hover, :focus-within) {
-      --pk-name: var(--fs-4);
-      --pk-price: var(--pk-price-small);
-      --pk-more: 0fr;
-      --pk-more-o: 0;
-      --pk-shadow: 0 0 0 transparent;
-    }
-
-    /* Только то, что меняет размер: кнопки внутри отвечают на наведение без задержки. */
-    .pk__list:has(> .pk__row:is(:hover, :focus-within)) :is(.pk__row, .pk__name, .pk__price, .pk__flag, .pk__more) {
-      transition-delay: var(--pk-intent);
-    }
-  }
-
 </style>

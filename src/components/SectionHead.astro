@@ -161,7 +161,7 @@ const { id, title, text, link, invert = false } = Astro.props;
   /* Маленькие телефоны: заголовок на 2px мельче — «Как идёт работа» и ссылка остаются в одной строке. */
   @media (max-width: 379px) {
     .sh__title {
-      font-size: 1.875rem;
+      font-size: clamp(1.5rem, 7.6vw, 1.875rem);
     }
   }
 </style>

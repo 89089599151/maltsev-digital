@@ -68,7 +68,7 @@ export function initIsland(): void {
     if (from !== to) {
       // Пока ширина догоняет новый текст, многоточие не мелькает.
       label.style.textOverflow = 'clip';
-      const grow = fold.animate([{ width: `${from}px` }, { width: `${to}px` }], { duration: 280, easing: EASE });
+      const grow = fold.animate([{ width: `${from}px` }, { width: `${to}px` }], { duration: 260, easing: EASE });
       const restore = () => label.style.removeProperty('text-overflow');
       grow.addEventListener('finish', restore);
       grow.addEventListener('cancel', restore);

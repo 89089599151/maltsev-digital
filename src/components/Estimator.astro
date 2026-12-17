@@ -238,7 +238,7 @@ const start = plans[1];
   }
 
   .extras__toggle:active:not(:disabled) {
-    scale: 0.92;
+    scale: 0.98;
   }
 
   .extras__toggle[aria-pressed='true'],
@@ -362,7 +362,7 @@ const start = plans[1];
   }
 
   .est__step:active:not(:disabled) {
-    scale: 0.92;
+    scale: 0.98;
   }
 
   .est__step:disabled {
@@ -407,13 +407,13 @@ const start = plans[1];
 
   @media (prefers-reduced-motion: no-preference) {
     .est__res-sum:global(.is-bumped) {
-      animation: est-bump 420ms var(--ease-out);
+      animation: est-bump var(--dur) var(--ease-out);
     }
   }
 
   @keyframes est-bump {
     40% {
-      scale: 1.06;
+      scale: 1.025;
     }
   }
 

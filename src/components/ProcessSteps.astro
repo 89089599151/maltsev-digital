@@ -1,11 +1,10 @@
 ---
 /**
  * «Как идёт работа».
- * На главной (compact) — четыре этапа в ряд; у каждого подписано, какие из семи шагов в него входят,
+ * На главной (compact) — четыре этапа
  * и ссылка на подробный процесс. На странице услуг — все семь шагов списком: срок, что происходит
  * и что нужно от вас.
- * На телефоне секция короче: на главной четыре карточки листаются вбок, следующая выглядывает
- * из-за края; на странице услуг этапы сворачиваются в список, как вопросы, — открыт первый
+ * На странице услуг этапы сворачиваются в список, как вопросы, — открыт первый
  * (process-accordion.ts). Без скрипта все этапы открыты.
  */
 import Icon from './Icon.astro';
@@ -17,7 +16,7 @@ interface Props {
   compact?: boolean;
 }
 const { compact = false } = Astro.props;
-const list: (Pick<Stage, 'name' | 'text' | 'duration'> & { fromYou?: string; steps?: string })[] = compact ? stagesShort : stages;
+const list: (Pick<Stage, 'name' | 'text' | 'duration'> & { fromYou?: string })[] = compact ? stagesShort : stages;
 ---
 
 <section class:list={['ps section', compact ? 'ps--compact' : 'ps--full']} id="process" data-island-section="Этапы" aria-labelledby="ps-title">
@@ -25,7 +24,7 @@ const list: (Pick<Stage, 'name' | 'text' | 'duration'> & { fromYou?: string; ste
     id="ps-title"
     title="Как идёт работа"
     text={compact
-      ? 'От заявки до запуска — четыре этапа, в них семь шагов. Каждый согласуем с вами.'
+      ? 'Согласуем задачу, макет и готовый сайт перед запуском.'
       : 'Семь шагов от заявки до запуска. Срок пакета считается от предоплаты до запуска — с четвёртого шага по седьмой.'}
     link={compact
       ? { href: url('/services/#process'), label: 'Все этапы подробно', short: 'Все этапы' }
@@ -38,7 +37,6 @@ const list: (Pick<Stage, 'name' | 'text' | 'duration'> & { fromYou?: string; ste
         <li class="ps__step">
           <span class="ps__num num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <div class="ps__head">
-            {s.steps && <p class="ps__steps">{s.steps}</p>}
             <h3 class="ps__name">
               <span data-ps-name>{s.name}</span>
               {!compact && <span class="ps__name-i" aria-hidden="true" hidden><Icon name="plus" /></span>}
@@ -78,7 +76,7 @@ const list: (Pick<Stage, 'name' | 'text' | 'duration'> & { fromYou?: string; ste
     padding: 0;
   }
 
-  /* Номер шага: тонкие крупные цифры цветом текста; синий — только у финального этапа. */
+  /* На странице услуг номер приглушён, на главной он служит акцентом. */
   .ps__num {
     font-family: var(--font-head);
     font-weight: 300;
@@ -110,17 +108,6 @@ const list: (Pick<Stage, 'name' | 'text' | 'duration'> & { fromYou?: string; ste
     display: flex;
   }
 
-  /* Какие шаги со страницы услуг входят в этап главной. */
-  .ps__steps {
-    font-size: var(--fs-xs);
-    font-weight: 500;
-    color: var(--muted);
-  }
-
-  .ps--compact .ps__step:last-child .ps__steps {
-    color: var(--on-accent-muted);
-  }
-
   .ps__text {
     font-size: var(--step-body);
     line-height: 1.55;
@@ -142,54 +129,34 @@ const list: (Pick<Stage, 'name' | 'text' | 'duration'> & { fromYou?: string; ste
     color: var(--muted);
   }
 
-  /* Главная: четыре карточки в ряд; запуск — финал пути — выделен синим. */
-  .ps--compact .ps__list {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--gap);
-  }
-
+  /* Этапы читаются сверху вниз, как подробный список в разделе услуг. */
+  .ps__list { border-top: 1px solid var(--line); }
   .ps--compact .ps__step {
     display: grid;
-    align-content: start;
-    gap: 18px;
-    padding: clamp(20px, 1.8vw, 28px);
-    border-radius: var(--radius-lg);
-    background: var(--paper);
+    grid-template-columns: minmax(52px, 1fr) minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--gap);
+    align-items: start;
+    border-bottom: 1px solid var(--line);
+    padding-block: clamp(24px, 2.2vw, 36px);
   }
-
-  .ps--compact .ps__step:last-child {
-    background: var(--accent-surface);
-    color: var(--accent-ink);
-  }
-
-  .ps--compact .ps__step:last-child .ps__num {
-    color: var(--accent-ink);
-  }
-
-  .ps--compact .ps__step:last-child .ps__text {
-    color: var(--on-accent-muted);
-  }
-
-  .ps--compact .ps__step:last-child :global(.chip) {
-    color: var(--accent-ink);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
-  }
-
-  /* Единый небольшой отступ под номером сохраняет выравнивание названий без пустой полосы. */
   .ps--compact .ps__num {
-    margin-bottom: clamp(20px, 2vw, 32px);
+    color: var(--accent);
+    font-size: var(--fs-3);
+    font-weight: 400;
+    line-height: 1.1;
   }
-
-  .ps--compact .ps__head {
-    gap: 12px;
+  .ps--compact .ps__name { font-size: var(--fs-3); line-height: 1.1; }
+  .ps--compact .ps__dur :global(.chip) {
+    padding: 0;
+    min-height: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--muted);
+    font-size: var(--step-small);
   }
+  .ps--compact .ps__text { max-width: 55ch; }
 
   /* Услуги: строка на этап — номер, название и срок, описание, что нужно от вас. */
-  .ps--full .ps__list {
-    border-top: 1px solid var(--line);
-  }
-
   .ps--full .ps__step {
     display: grid;
     grid-template-columns: 72px minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr);
@@ -200,10 +167,6 @@ const list: (Pick<Stage, 'name' | 'text' | 'duration'> & { fromYou?: string; ste
   }
 
   @media (max-width: 1023px) {
-    .ps--compact .ps__list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .ps--full .ps__step {
       grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1fr);
     }
@@ -219,36 +182,14 @@ const list: (Pick<Stage, 'name' | 'text' | 'duration'> & { fromYou?: string; ste
   }
 
   @media (max-width: 767px) {
-    /* Главная: карточки в ленту на всю ширину экрана, следующая выглядывает справа. */
-    .ps--compact .ps__list {
-      grid-template-columns: none;
-      grid-auto-flow: column;
-      grid-auto-columns: 78%;
-      margin-inline: calc(-1 * var(--page-pad));
-      padding: 2px var(--page-pad) 6px;
-      overflow-x: auto;
-      overscroll-behavior-x: contain;
-      scroll-snap-type: x mandatory;
-      scroll-padding-inline: var(--page-pad);
-      scrollbar-width: none;
-    }
-
-    .ps--compact .ps__list::-webkit-scrollbar {
-      display: none;
-    }
-
     .ps--compact .ps__step {
-      scroll-snap-align: start;
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: 10px 12px;
+      padding-block: 20px;
     }
-
-    .ps--compact .ps__step {
-      gap: 14px;
-      border-radius: var(--radius);
-    }
-
-    .ps--compact .ps__num {
-      margin-bottom: 12px;
-    }
+    .ps--compact .ps__text { grid-column: 2; font-size: var(--fs-0); }
+    .ps--compact .ps__name, .ps--compact .ps__num { font-size: var(--fs-1); }
+    .ps--compact .ps__head { gap: 6px; }
 
     .ps--full .ps__step {
       grid-template-columns: 40px minmax(0, 1fr);
@@ -273,7 +214,7 @@ const list: (Pick<Stage, 'name' | 'text' | 'duration'> & { fromYou?: string; ste
     /* Текст открытого этапа проявляется сверху вниз, а не появляется рывком. */
     @media (prefers-reduced-motion: no-preference) {
       .ps--full.is-accordion .ps__step.is-open :is(.ps__text, .ps__you) {
-        animation: ps-open 360ms var(--ease-out) both;
+        animation: ps-open var(--dur) var(--ease-out) both;
       }
 
       .ps--full.is-accordion .ps__step.is-open .ps__you {
@@ -353,13 +294,13 @@ const list: (Pick<Stage, 'name' | 'text' | 'duration'> & { fromYou?: string; ste
       background: var(--paper);
       font-size: var(--fs-0);
       transition:
-        rotate var(--dur) var(--ease-out),
         background-color var(--dur-fast) var(--ease-out),
         color var(--dur-fast) var(--ease-out);
     }
 
+    .ps__name-i :global(svg) { transition: rotate var(--dur) var(--ease-out); }
+    .ps__step.is-open .ps__name-i :global(svg) { rotate: 45deg; }
     .ps--full.is-accordion .ps__step.is-open .ps__name-i {
-      rotate: 45deg;
       background: var(--ink);
       color: var(--paper);
     }

@@ -126,7 +126,7 @@ html.site-menu-open body {
 
 @media (prefers-reduced-motion: no-preference) {
   .sheet__board {
-    transition: transform 240ms var(--ease-out);
+    transition: transform var(--dur) var(--ease-out);
   }
 
   .sheet__board.is-dragging {
@@ -135,28 +135,28 @@ html.site-menu-open body {
 
   /* Пока скрипт измеряет остров, анимация не стартует — иначе она началась бы без координат. */
   .sheet[open]:not(.is-measuring) .sheet__board {
-    animation: sheet-grow 360ms var(--ease-out) both;
+    animation: sheet-grow var(--dur) var(--ease-out) both;
   }
 
   /* .sheet__in — содержимое, которое проявляется, когда карточка уже выросла. */
   .sheet[open]:not(.is-measuring) :is(.sheet__grip, .sheet__in) {
-    animation: sheet-content-in 280ms 70ms var(--ease-out) both;
+    animation: sheet-content-in var(--dur) var(--ease-out) both;
   }
 
   .sheet[open]:not(.is-measuring)::backdrop {
-    animation: sheet-veil-in 220ms ease-out both;
+    animation: sheet-veil-in var(--dur-fast) var(--ease-out) both;
   }
 
   .sheet.is-closing .sheet__board {
-    animation: sheet-shrink 220ms var(--ease-inout) both;
+    animation: sheet-shrink var(--dur-fast) var(--ease-out) both;
   }
 
   .sheet.is-closing :is(.sheet__grip, .sheet__in) {
-    animation: sheet-content-out 120ms ease-in both;
+    animation: sheet-content-out var(--dur-fast) ease-in both;
   }
 
   .sheet.is-closing.is-dropping .sheet__board {
-    animation: sheet-drop 220ms ease-in both;
+    animation: sheet-drop var(--dur-fast) ease-in both;
   }
 
   .sheet.is-closing.is-dropping :is(.sheet__grip, .sheet__in) {
@@ -164,7 +164,7 @@ html.site-menu-open body {
   }
 
   .sheet.is-closing::backdrop {
-    animation: sheet-veil-out 220ms ease-in both;
+    animation: sheet-veil-out var(--dur-fast) ease-in both;
   }
 }
 

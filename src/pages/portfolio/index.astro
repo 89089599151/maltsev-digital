@@ -258,7 +258,7 @@ const kind = featured
   }
 
   .pw__title {
-    font-weight: 300;
+    font-weight: 400;
     font-size: var(--step-display);
     line-height: 1;
     letter-spacing: -0.055em;
@@ -359,24 +359,15 @@ const kind = featured
     visibility: hidden;
     pointer-events: none;
     /* Контекстный переход: компьютер слева, телефон справа — экран уходит в сторону своей кнопки. */
-    transform: translateX(var(--away)) scale(0.97);
+    transform: translateX(var(--away));
   }
 
   .pw-screen--desktop {
-    --away: -40px;
+    --away: -10px;
   }
 
   .pw-screen--phone {
-    --away: 40px;
-  }
-
-  /* Непрерывный переход в кейс: скриншот и название перелетают на страницу кейса. */
-  .pw[data-view='desktop'] .pw-screen--desktop :global(.bs) {
-    view-transition-name: case-shot;
-  }
-
-  #pw-project {
-    view-transition-name: case-title;
+    --away: 10px;
   }
 
   .pw[data-view='desktop'] .pw-screen--desktop,
@@ -525,23 +516,23 @@ const kind = featured
   /* Текст стоит на месте, просмотрщик со скриншотами мягко проявляется. */
   @media (prefers-reduced-motion: no-preference) {
     .pw__viewer {
-      animation: pw-up 0.6s var(--ease-out) 0.1s backwards;
+      animation: pw-up var(--dur-enter) var(--ease-out) backwards;
     }
 
     /* Высота экрана и край сцены меняются вместе, когда на узком экране переключают устройство. */
     .pw[data-ready] .pw__screens {
-      transition: height 420ms var(--ease-out);
+      transition: height var(--dur) var(--ease-out);
     }
 
     .pw[data-ready] .pw__bg {
-      transition: bottom 420ms var(--ease-out);
+      transition: bottom var(--dur) var(--ease-out);
     }
 
     .pw[data-ready] .pw-screen {
       transition:
-        opacity 260ms ease,
-        transform 520ms var(--ease-out),
-        visibility 0s linear 260ms;
+        opacity var(--dur) var(--ease-out),
+        transform var(--dur) var(--ease-out),
+        visibility 0s linear var(--dur);
     }
 
     .pw[data-ready][data-view='desktop'] .pw-screen--desktop,

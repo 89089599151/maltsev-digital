@@ -77,6 +77,8 @@
   --font-text: var(--font);
 
   /* Шкала размеров: модуль ×1,25 от 16px, восемь шагов. Новые стили берут размеры только отсюда. */
+  --plan-name: clamp(1.75rem, 2.45vw, 2.5rem);
+  --plan-price: clamp(2rem, 2.9vw, 2.875rem);
   --fs-xs: 0.8125rem; /* 13 — подписи, метки */
   --fs-0: 1rem; /* 16 — интерфейс, мелкий текст */
   --fs-1: 1.25rem; /* 20 — лид, крупные пункты */
@@ -124,28 +126,17 @@
   /* На главной (широкий экран) шапка лежит внутри сцены первого экрана — отступ от её верхнего края. */
   --hdr-inset: clamp(14px, 1.4vw, 24px);
 
-  /* Движение. Три вида:
-     появление и смена страниц — плавное торможение (--ease-out);
-     ответ на действие (нажатие, выбор, переключатель) — пружина с еле заметным перелётом (--ease-spring);
-     маленькая отметка «готово» (точка, галочка, выбранный вариант) — живая пружина (--ease-pop).
-     Пружины посчитаны как затухающие колебания и записаны в linear(); браузеры без linear()
-     берут обычное торможение. */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  /* Быстрый отклик, смена состояния и первое появление иллюстрации. */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-inout: var(--ease-out);
   --ease-spring: var(--ease-out);
   --ease-pop: var(--ease-out);
   --dur-fast: 180ms;
-  --dur: 450ms;
-  --dur-spring: 560ms;
+  --dur: 260ms;
+  --dur-spring: var(--dur);
+  --dur-enter: 420ms;
 
   color-scheme: light;
-}
-
-@supports (transition-timing-function: linear(0, 1)) {
-  :root {
-    --ease-spring: linear(0, 0.054, 0.177, 0.328, 0.48, 0.618, 0.734, 0.826, 0.896, 0.946, 0.98, 1.001, 1.013, 1.019, 1.02, 1.019, 1.016, 1.013, 1.01, 1.007, 1.005, 1.003, 1.002, 1.001, 1);
-    --ease-pop: linear(0, 0.066, 0.226, 0.43, 0.639, 0.826, 0.974, 1.077, 1.138, 1.162, 1.158, 1.136, 1.104, 1.07, 1.038, 1.011, 0.992, 0.98, 0.974, 0.974, 0.976, 0.981, 0.987, 0.992, 0.997, 1, 1.003, 1.004, 1.004, 1.003, 1.002, 1.001, 1);
-  }
 }
 
 @media (min-width: 1024px) {
@@ -239,10 +230,10 @@ h4 {
   text-wrap: balance;
 }
 
-/* Крупные заголовки — тонкие, строчными: тихо и крупно, как в референсе. */
+/* Крупные заголовки набраны обычным начертанием. */
 h1,
 h2 {
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: -0.045em;
 }
 
@@ -252,7 +243,7 @@ dd {
   text-wrap: pretty;
 }
 
-/* Насыщенности на весь сайт: 300 — крупные заголовки и цифры, 400 — текст, 500 — интерфейс
+/* Насыщенности на весь сайт: 300 — отдельные цифры, 400 — заголовки и текст, 500 — интерфейс
    (подписи, названия, меню), 600 — только кнопки и выделение в тексте. Жирный (700) выбивается. */
 strong,
 b {
@@ -341,7 +332,7 @@ b {
 
 .display {
   font-family: var(--font-head);
-  font-weight: 300;
+  font-weight: 400;
   font-size: var(--step-display);
   line-height: 0.96;
   letter-spacing: -0.05em;
@@ -445,9 +436,9 @@ b {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Нажатие — быстро вниз, отпускание — пружиной обратно (переход из .btn). */
+/* Небольшой отклик на нажатие без смещения соседей. */
 .btn:active {
-  transform: scale(0.96);
+  transform: scale(0.98);
   transition-duration: 90ms;
   transition-timing-function: var(--ease-out);
 }
@@ -502,8 +493,7 @@ b {
   opacity: 0.6;
 }
 
-/* У кнопок-пилюль нет значков: подпись по центру. Стрелка остаётся только у текстовых ссылок,
-   которые ведут дальше (ссылка раздела, «Обо мне», строка «Ещё N вопросов»). */
+/* Стрелка в ссылках и кнопках с переходом. */
 .arrow {
   display: inline-block;
   transition: transform var(--dur-fast) var(--ease-out);
@@ -527,7 +517,7 @@ b {
   }
 
   .motion-ready [data-reveal].is-in:not(.is-static) {
-    animation: reveal-fade 400ms var(--ease-out) backwards;
+    animation: reveal-fade var(--dur-enter) var(--ease-out) backwards;
   }
 }
 
@@ -560,73 +550,23 @@ b {
     scroll-behavior: auto !important;
   }
 
-  .lift:hover {
+  .lift:hover, a:hover > .arrow, .btn:active {
+    transform: none !important;
     translate: none;
   }
 }
 
-/* Переходы между страницами (нативные, без скриптов). */
-@view-transition {
-  navigation: auto;
-}
-
-/* Старая страница быстро гаснет, новая проявляется с едва заметным подъёмом. Шапка (site-header)
-   и нижний остров (site-island) в смене не участвуют — стоят на месте, как панели приложения;
-   тёмная плашка текущего пункта меню (nav-current) переезжает к новому пункту.
-   Новая страница начинает появляться, когда старая почти погасла, — без «двойной экспозиции». */
-::view-transition-old(root) {
-  animation: vt-page-out 120ms ease-in both;
-}
-
-::view-transition-new(root) {
-  animation: vt-page-in 300ms var(--ease-out) 70ms both;
-}
-
-/* На главной шапка стоит ниже, чем на остальных страницах: шапка и плашка пункта меню едут
-   вместе одной пружиной, иначе плашка отстаёт от строки меню. */
-::view-transition-group(nav-current),
-::view-transition-group(site-header) {
-  animation-duration: var(--dur-spring);
-  animation-timing-function: var(--ease-spring);
-}
-
-::view-transition-group(site-island) {
-  animation-duration: 0s;
-}
-
-@keyframes vt-page-out {
-  to {
-    opacity: 0;
-    transform: scale(0.992);
+/* Мягкая смена страницы без перелётов навигации и превью кейса. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(*) {
+    animation-duration: var(--dur-fast);
+    animation-timing-function: var(--ease-out);
   }
-}
-
-@keyframes vt-page-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
+  ::view-transition-old(*), ::view-transition-new(*) {
+    animation-duration: var(--dur-fast);
+    animation-timing-function: var(--ease-out);
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  @view-transition {
-    navigation: none;
-  }
-}
-
-/* Непрерывный переход «карточка → кейс»: скриншот проекта и его название не исчезают при переходе
-   на страницу кейса, а перелетают на своё место в ней (имена — case-shot и case-title). */
-::view-transition-group(case-shot),
-::view-transition-group(case-title) {
-  animation-duration: 520ms;
-  animation-timing-function: var(--ease-out);
-}
-
-::view-transition-old(case-shot),
-::view-transition-new(case-shot) {
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
 }
 
 /* Раскрывающиеся блоки (вопросы, состав пакета) открываются плавно, а не рывком.
@@ -839,7 +779,7 @@ html {
   background-size: 18px;
 }
 
-/* Галочка у верно заполненного поля появляется пружиной, а не возникает сразу. */
+/* Галочка появляется после проверки поля. */
 @media (prefers-reduced-motion: no-preference) {
   .fl input[data-state='valid']:not(:focus) {
     animation: check-pop var(--dur-spring) var(--ease-pop);
@@ -848,7 +788,7 @@ html {
   /* Отправили с ошибкой — первое неверное поле коротко качнётся, как поле пароля в iOS
      (класс ставит forms.ts и снимает по окончании). */
   .is-shake {
-    animation: field-shake 420ms var(--ease-out);
+    animation: field-shake var(--dur) var(--ease-out);
   }
 }
 
@@ -884,7 +824,7 @@ html {
 /* Выбранный вариант (чип, плитка пакета, тип сайта в калькуляторе) отвечает лёгким толчком. */
 @keyframes choice-pop {
   from {
-    scale: 0.94;
+    scale: 0.98;
   }
 }
 

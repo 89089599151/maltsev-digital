@@ -85,7 +85,7 @@ const copyPrice = formatPrice(addons.find((a) => a.id === 'copy')?.price ?? 0);
     /* Список растягивается: кнопки во всех карточках стоят на одной линии. */
     grid-template-rows: auto auto auto 1fr auto auto;
     gap: clamp(18px, 1.8vw, 26px);
-    padding: clamp(22px, 2.4vw, 36px);
+    padding: clamp(20px, 2vw, 32px);
     border-radius: var(--radius-lg);
     background: var(--paper);
     color: var(--ink);
@@ -114,12 +114,12 @@ const copyPrice = formatPrice(addons.find((a) => a.id === 'copy')?.price ?? 0);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 12px;
+    gap: 8px;
   }
 
   /* Метка рекомендуемого пакета — та же, что на главной: белая пилюля с синим текстом. */
   .pl__badge {
-    padding: 5px 12px;
+    padding: 5px 9px;
     border-radius: var(--radius-pill);
     background: var(--paper);
     color: var(--accent-text);
@@ -129,8 +129,8 @@ const copyPrice = formatPrice(addons.find((a) => a.id === 'copy')?.price ?? 0);
   }
 
   .pl__name {
-    font-weight: 300;
-    font-size: var(--fs-4);
+    font-weight: 400;
+    font-size: var(--plan-name);
     line-height: 1;
     letter-spacing: -0.05em;
   }
@@ -144,15 +144,15 @@ const copyPrice = formatPrice(addons.find((a) => a.id === 'copy')?.price ?? 0);
 
   .pl__price {
     font-family: var(--font-head);
-    font-weight: 300;
-    font-size: var(--fs-4);
+    font-weight: 400;
+    font-size: var(--plan-price);
     line-height: 1;
     letter-spacing: -0.05em;
     white-space: nowrap;
   }
 
   .pl__price span {
-    font-size: 0.45em;
+    font-size: 0.55em;
     letter-spacing: -0.01em;
   }
 

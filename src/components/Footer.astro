@@ -313,13 +313,13 @@ const columns = [
     margin-top: 28px;
     font-family: var(--font-head);
     font-weight: 400;
-    font-size: 26px;
+    font-size: clamp(2.25rem, 6.5cqw, 6rem);
     line-height: 1.1;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.055em;
     white-space: nowrap;
     color: var(--ink);
     text-decoration: none;
-    transition: color 400ms var(--ease-out);
+    transition: color var(--dur-fast) var(--ease-out);
   }
 
   /* Оптическая поправка: левый край буквы «M» встаёт на одну вертикаль с текстом над ней. */
@@ -381,17 +381,22 @@ const columns = [
   }
 
 
-  /* На главной блок заявки с Telegram и почтой стоит прямо над подвалом, на странице контактов они
-     в первом экране — подвал их не повторяет. Сетка подвала та же, что на остальных страницах:
-     колонки ссылок стоят на своих местах, место контактов остаётся пустым. */
-  :global(body:has(#contact, .ct-direct)) .ftr__contacts {
-    visibility: hidden;
-  }
-
-  @media (max-width: 699px) {
-    :global(body:has(#contact, .ct-direct)) .ftr__contacts {
-      display: none;
+  /* Если контакты уже показаны над подвалом, ставим логотип в один ряд с меню. */
+  :global(body:has(#contact, .ct-direct)) .ftr__contacts { display: none; }
+  :global(body:has(#contact, .ct-direct)) .ftr__top { grid-template-columns: 1fr; }
+  @media (min-width: 800px) {
+    :global(body:has(#contact, .ct-direct)) .ftr__panel {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--gap);
     }
+    :global(body:has(#contact, .ct-direct)) .ftr__word {
+      grid-area: 1 / 1;
+      align-self: start;
+      justify-self: start;
+      margin-top: 0;
+    }
+    :global(body:has(#contact, .ct-direct)) .ftr__bottom { grid-column: 1 / -1; margin-top: 0; }
   }
 
   .ftr__up:hover .ftr__up-icon {
