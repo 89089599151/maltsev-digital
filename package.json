@@ -8,12 +8,12 @@
     "node": ">=22.23.4"
   },
   "scripts": {
-    "dev": "astro dev",
+    "dev": "vite web",
     "dev:examples": "cross-env SHOW_EXAMPLES=1 astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "check": "astro check",
-    "check:launch": "node scripts/check-launch.mjs"
+    "build": "node scripts/build-web.mjs",
+    "preview": "vite preview web --outDir ../dist",
+    "check": "node --check web/main.js && node --check web/price.js && node scripts/build-web.mjs --check",
+    "check:launch": "node scripts/check-launch.mjs && npm run check"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
