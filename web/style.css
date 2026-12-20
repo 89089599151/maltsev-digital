@@ -54,11 +54,11 @@ nav a,.write{padding-block:12px}
 .leader{position:absolute;right:calc(100% + 24px);top:-24%;height:calc(100% + 12px);width:min(7vw,138px);border:solid #abdbff63;border-width:1px 1px 0 0;border-radius:0 24px 0 0;mask-image:linear-gradient(90deg,transparent,#000 58%);pointer-events:none}
 .rate:before,.leader:after{content:'';position:absolute;right:calc(100% + 19px);top:calc(76% + 7px);width:10px;height:10px;border-radius:50%;background:#f8feff;box-shadow:0 0 10px #b4e6ff,0 0 28px 5px #289dff}
 .leader:after{top:28%;border-radius:0;right:0;width:1px;height:20px}
-.portrait{overflow:clip;right:0;bottom:0;height:min(26svh,17vw);width:min(20vw,376px);background:#456884;clip-path:polygon(0 10px,26% 10px,calc(26% + 10px) 0,calc(72% - 10px) 0,72% 10px,100% 10px,100% 100%,0 100%)}
-.portrait img,.face img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.25) brightness(1.1);mix-blend-mode:luminosity}
+.portrait{overflow:clip;right:0;bottom:0;height:min(26svh,17vw);width:min(20vw,376px);background:#233444;clip-path:polygon(0 10px,26% 10px,calc(26% + 10px) 0,calc(72% - 10px) 0,72% 10px,100% 10px,100% 100%,0 100%)}
+.portrait img,.face img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) brightness(.78);mix-blend-mode:luminosity}
 .portrait img{transform:scale(1.55);object-position:center 25%;transition:transform 1s var(--ease)}
-.portrait:before,.portrait:after{content:'';position:absolute;inset:1px;background:#1a84c2;z-index:0;clip-path:inherit}
-.portrait:after{background:linear-gradient(0deg,#02070d 1%,transparent 65%),radial-gradient(ellipse at center,transparent 24%,#01070e 78%)}
+.portraitPhoto{position:absolute;inset:1px;clip-path:inherit;isolation:isolate;background:#156699;overflow:hidden}
+.portraitPhoto:after{content:"";position:absolute;inset:0}
 .portrait span{position:absolute;inset:auto 8% 10%;display:flex;align-items:center;justify-content:space-between;z-index:1;font-size:15px}
 .down{bottom:4%;left:50%;transform:translateX(-50%);display:grid;place-items:center;width:46px;height:46px;color:#c7e9ff}
 .down svg{transform:rotate(90deg);height:24px;width:24px}
@@ -310,8 +310,8 @@ dialog .pill i{width:36px;height:36px}
  radial-gradient(ellipse 20% 12% at 53% 78%,#13578d66,transparent)}
 .floor{z-index:-3;left:50%;top:58%;width:min(136%,205svh,2400px);height:132%;
  transform:translate(-50%,-58.8%);--reflection:url('assets/stage.webp');background:var(--reflection) center / 100% 100% no-repeat;
- mix-blend-mode:screen;mask-image:radial-gradient(ellipse 42% 42% at 50% 59%,#000 29%,#000a 48%,transparent 77%),linear-gradient(100deg,#0002 22%,#0007 35%,#000 58%,#000a 67%);mask-composite:intersect}
-.floor:after{content:"";position:absolute;inset:0 24%;background:var(--reflection) center/100% 100% no-repeat;mask-image:linear-gradient(transparent 59%,#000 65%,#000a 72%,transparent 86%);opacity:.84}
+ mix-blend-mode:screen;mask-image:radial-gradient(ellipse 38% 42% at 50% 59%,#000 30%,#0009 48%,#0002 66%,transparent 79%),linear-gradient(100deg,#0002 22%,#0007 35%,#000 58%,#0009 66%,transparent 73%);mask-composite:intersect}
+.floor:after{content:"";position:absolute;inset:0 24%;background:var(--reflection) center/100% 100% no-repeat;mask-image:linear-gradient(transparent 59%,#000 65%,#000a 72%,transparent 86%),linear-gradient(90deg,transparent 1%,#000 23%,#000 77%,transparent 99%);mask-composite:intersect;opacity:.72}
 .hero h1{background-image:linear-gradient(99deg,#194973 6%,#2075b3 25%,#39a6f7 40%,#89d6ff 51%,#3aaaff 59%,#1b70b0 75%,#194973 94%);
  filter:drop-shadow(0 0 .11em #1487e13d) drop-shadow(0 0 .34em #097bdc44)}
 .hero .stars{opacity:.42}
@@ -353,10 +353,10 @@ dialog .pill i{width:36px;height:36px}
 .pill i{box-shadow:0 0 9px #e1f3ff44,0 0 22px 2px #8cd5ff32}
 .rate:before{box-shadow:0 0 4px #fff,0 0 14px 3px #8dddffa6,0 0 34px 11px #359dff52}
 .leader{border-color:#a2c6e453}
-.portrait{background:linear-gradient(#72afff80,#051320 60%);isolation:isolate}
-.portrait img{clip-path:inset(18%);filter:grayscale(1) contrast(1.12) brightness(.93)}
-.portrait:after{background:linear-gradient(0deg,#02070d 1%,transparent 36%),
- radial-gradient(ellipse 52% 56% at 63% 55%,#5fbcff63,#2288cb30 45%,transparent),
+.portrait:focus-visible .portraitPhoto{outline:2px solid #a6dbff;outline-offset:-5px}
+.portrait img{filter:grayscale(1) contrast(1.12) brightness(.93)}
+.portraitPhoto:after{background:linear-gradient(#020810 0%,transparent 23%,transparent 65%,#02070d 99%),
+ radial-gradient(ellipse 52% 56% at 63% 55%,#5fbcff3a,#2288cb1f 45%,transparent),
  radial-gradient(ellipse at center,transparent 23%,#01070e 75%)}
 .services{background:radial-gradient(ellipse 42% 42% at 26% 57%,#11548776,transparent)}
 .object:before{inset:-9%;filter:blur(clamp(14px,2vw,38px));background:radial-gradient(ellipse 33% 24% at 65% 47%,#98ddffc9,#228be169 60%,transparent),
@@ -366,9 +366,9 @@ dialog .pill i{width:36px;height:36px}
  radial-gradient(ellipse 70% 70% at 42% 100%,#1c77b8,#072744 53%,transparent 96%),var(--base)}
 #enlarge{box-shadow:0 35px 75px -24px #000b,0 -8px 80px #378dd931}
 #about{background:radial-gradient(ellipse 70% 93% at 42% 0%,#1c77b8,#072744 53%,transparent 96%),var(--base)}
-.face{mask-image:linear-gradient(90deg,black 56%,transparent),linear-gradient(transparent,black 30%);mask-composite:intersect;background:linear-gradient(120deg,#287cbb,#62b8ed)}
-.face:after{mask-image:linear-gradient(transparent,black 23%);background:radial-gradient(ellipse 22% 43% at 73% 31%,#349cff80,transparent),linear-gradient(0deg,#03070bdb,transparent 39%)}
-#about:after{z-index:-1;background:linear-gradient(0deg,var(--base),transparent 24%),radial-gradient(ellipse 33% 38% at 44% 24%,#bcf0ffb3,#45b0ff59 45%,transparent);mask-image:linear-gradient(transparent,black 18%)}
+.face{mask-image:linear-gradient(90deg,black 56%,transparent),linear-gradient(transparent,black 30%);mask-composite:intersect;background:linear-gradient(120deg,#22537d,#487fa6)}
+.face:after{mask-image:linear-gradient(transparent,black 23%);background:radial-gradient(ellipse 22% 43% at 73% 31%,#349cff36,transparent),linear-gradient(0deg,#03070bdb,transparent 39%)}
+#about:after{z-index:-1;background:linear-gradient(0deg,var(--base),transparent 24%),radial-gradient(ellipse 33% 38% at 44% 24%,#5da4d047,#308ede28 45%,transparent);mask-image:linear-gradient(transparent,black 18%)}
 .bio h2{text-shadow:0 0 .45em #4db1ff50}
 #contacts{background:radial-gradient(ellipse 48% 49% at 50% 108%,#e0f6ff 2%,#70c7fc 19%,#186eae 41%,#0a385f99 68%,transparent),
  radial-gradient(ellipse 54% 66% at 50% 70%,#072d4c,transparent)}
@@ -387,7 +387,7 @@ dialog .pill i{width:36px;height:36px}
  #about{background:linear-gradient(#12558c,#062441 54%,var(--base))}
  .face{mask-image:linear-gradient(180deg,transparent,#000 24%,black 55%,transparent 93%)}
  .face:after{background:linear-gradient(transparent 55%,#031225c9 80%)}
- #about:after{background:radial-gradient(ellipse 50% 30% at 77% 18%,#b5efffc2,#359ef84d 52%,transparent)}
+ #about:after{background:radial-gradient(ellipse 50% 30% at 77% 18%,#62a8d24a,#359ef824 52%,transparent)}
  #contacts{background:radial-gradient(ellipse 90% 44% at 50% 109%,#b7e5ff,#1566a8 40%,#0b406588 65%,transparent),radial-gradient(ellipse 80% 55% at 50% 60%,#072d4c,transparent)}
 }
 @media(max-width:760px) and (max-height:680px){.floor{top:39%;height:81%}}
@@ -398,4 +398,11 @@ dialog .pill i{width:36px;height:36px}
 }
 @media(forced-colors:active){.pane:after,.pane:before,.floor,.sky{display:none}.hero h1{filter:none}}
 
+
+
+/* Keep the full heading in place while the cursor advances by one glyph. */
+@media (prefers-reduced-motion:no-preference) {
+ .typing #mainTitle{clip-path:inset(-1em calc(100% - var(--edge,0px)) -1em -1em)}
+ .typing #mainTitle:after{content:"";position:absolute;top:15%;bottom:14%;left:var(--edge,-1em);transform:translateX(-100%);width:max(2px,.018em);background:#8ad6ff;opacity:.85}
+}
 

@@ -204,6 +204,44 @@ reduce.addEventListener('change',queue);
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;floater.style.animationPlayState=visible?'running':'paused';queue()}).observe(hero);
 if(!reduce.matches)sheets.forEach((item,i)=>item.animate([{transform:'translate('+(i-1)*38+'px,'+(i-1)*26+'px) rotate('+(i-1)*8+'deg)'},{transform:'none'}],{duration:1300,easing:'cubic-bezier(.16,1,.3,1)'}));
 views=caseContent();
+// The heading is always present for screen readers and for the static case preview.
+async function typeHeading(){
+ const root=document.documentElement;
+ if(!root.classList.contains('typing'))return;
+ const title=$('#mainTitle');
+ let timer;
+ function finish(){
+  clearTimeout(timer);
+  root.classList.remove('typing');
+  title.style.removeProperty('--edge');
+  removeEventListener('resize',finish);
+  reduce.removeEventListener('change',finish);
+ }
+ try{
+  await document.fonts.load('380 64px Onest',title.textContent);
+  if(reduce.matches||!root.classList.contains('typing')||scrollY>0)return finish();
+  const range=document.createRange(),node=title.firstChild;
+  const left=title.getBoundingClientRect().left;
+  range.setStart(node,0);
+  const edges=Array.from(node.data,(_,i)=>{
+   range.setEnd(node,i+1);
+   return range.getBoundingClientRect().right-left;
+  });
+  addEventListener('resize',finish);
+  reduce.addEventListener('change',finish);
+  let i=0;
+  function next(){
+   title.style.setProperty('--edge',edges[i]+'px');
+   const delay=node.data[i]===' '?115:65;
+   i++;
+   timer=setTimeout(i===edges.length?finish:next,i===edges.length?155:delay);
+  }
+  next();
+ }catch{finish()}
+}
+typeHeading();
+
+
 new IntersectionObserver(([entry],observer)=>{
  if(entry.isIntersecting){if(!mini.firstChild)drawCase(mini);observer.disconnect()}
 },{rootMargin:'500px'}).observe(mini);

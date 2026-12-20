@@ -12,6 +12,13 @@
 <meta name="description" content="Сергей Мальцев, веб-дизайнер и разработчик. Лендинги от 29 000 ₽, сайты для компаний и проекты с 3D. Узнайте стоимость и обсудите задачу напрямую.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<link rel="preload" href="assets/cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+if (!location.hash && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  document.documentElement.classList.add("typing");
+  setTimeout(() => document.documentElement.classList.remove("typing"), 2200);
+}
+</script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -40,7 +47,7 @@
    <button class="pill" data-contact>Обсудить проект<i><svg><use href="#out"/></svg></i></button>
   </div>
   <a class="rate" href="#services"><span class="leader"></span><strong>от 29 000 ₽</strong><span><b>Лендинг за </b>7&#8288;–&#8288;10 рабочих дней</span></a>
-  <a class="portrait" href="#about" aria-label="Обо мне, Сергей Мальцев"><img src="assets/sergey.webp" alt=""><span>Обо мне <svg><use href="#out"/></svg></span></a>
+  <a class="portrait" href="#about" aria-label="Обо мне, Сергей Мальцев"><div class="portraitPhoto"><img src="assets/sergey.webp" alt=""></div><span>Обо мне <svg><use href="#out"/></svg></span></a>
   <a class="down" href="#services" aria-label="Прокрутить к услугам"><svg><use href="#forward"/></svg></a>
  </div>
 </section>
