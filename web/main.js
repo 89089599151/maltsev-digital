@@ -256,3 +256,60 @@ function route(){
  if(preselect&&Object.hasOwn(tariffs,preselect)&&(!hash||hash==='contacts')){plan=preselect;showCalc()}
 }
 addEventListener('hashchange',route);route();
+
+// Ease discrete mouse-wheel steps without changing the page's scroll container.
+function setupWheelScroll(){
+ const enabled=matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+ let raf=0,from=0,to=0,start=0,last=0,previousFrame=0,precisionUntil=0;
+ function stop(){
+  cancelAnimationFrame(raf);
+  raf=0;
+ }
+ function tick(){
+  raf=0;
+  if(Math.abs(scrollY-last)>1||document.querySelector('dialog[open]'))return;
+  previousFrame=performance.now();
+  const t=Math.min(1,(previousFrame-start)/320);
+  const top=to+(from-to)*(1-t)**3;
+  window.scrollTo({top,behavior:'instant'});
+  last=scrollY;
+  if(t<1&&Math.abs(to-last)>.5)raf=requestAnimationFrame(tick);
+ }
+ function wheel(e){
+  const mode=e.deltaMode,dy=e.deltaY,now=performance.now();
+  if(!e.cancelable||e.defaultPrevented||!dy||e.deltaX||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||
+     document.querySelector('dialog[open]')||e.target.closest?.('input,textarea,select,[contenteditable],nav.open')){
+   stop();return;
+  }
+  // Leave small, fractional and momentum deltas in the same gesture to the OS.
+  if(mode===0&&(Math.abs(dy)<40||Math.abs(dy-Math.round(dy))>.01||now<precisionUntil)){
+   precisionUntil=now+120;
+   stop();return;
+  }
+  const delta=dy*(mode===1?16:mode===2?innerHeight:1);
+  const max=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+  const current=scrollY;
+  const carry=raf&&Math.abs(current-last)<=1&&(to-current)*delta>0;
+  const end=Math.max(0,Math.min(max,(carry?to:current)+delta));
+  if(end===current){stop();return}
+  e.preventDefault();
+  from=last=current;
+  to=end;
+  // A new step just before paint must not erase the elapsed frame time.
+  if(!carry)previousFrame=now;
+  start=Math.max(previousFrame,now-32);
+  if(!raf)raf=requestAnimationFrame(tick);
+ }
+ function sync(){
+  stop();
+  if(enabled.matches)window.addEventListener('wheel',wheel,{passive:false});
+  else window.removeEventListener('wheel',wheel);
+ }
+ for(const event of ['pointerdown','touchstart','keydown','hashchange','pagehide','resize']){
+  window.addEventListener(event,stop,{passive:true,capture:true});
+ }
+ enabled.addEventListener('change',sync);
+ sync();
+}
+setupWheelScroll();
+
