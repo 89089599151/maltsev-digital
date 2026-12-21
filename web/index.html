@@ -11,7 +11,7 @@
 <title>Maltsev Digital · Дизайн и разработка сайтов под ключ</title>
 <meta name="description" content="Сергей Мальцев, веб-дизайнер и разработчик. Лендинги от 29 000 ₽, сайты для компаний и проекты с 3D. Узнайте стоимость и обсудите задачу напрямую.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=portrait-1">
 <link rel="preload" href="assets/cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 if (!location.hash && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
@@ -39,9 +39,9 @@ if (!location.hash && matchMedia("(prefers-reduced-motion: no-preference)").matc
  <div class="sky"></div><div class="floor"></div>
  <div class="stars" aria-hidden="true"></div>
  <h1 id="mainTitle">Сайты под ключ</h1>
- <div class="sculpture" aria-hidden="true"><div class="floating">
+ <div class="glassSlot"><div class="sculpture" aria-hidden="true"><div class="floating">
  <span class="pane"><img src="assets/plane0.webp" fetchpriority="high" alt=""></span><span class="pane"><img src="assets/plane1.webp" fetchpriority="high" alt=""></span><span class="pane"><img src="assets/plane2.webp" fetchpriority="high" alt=""></span>
- </div></div>
+ </div></div></div>
  <div class="wrap heroContent">
   <div class="intro"><p>Я Сергей Мальцев. Проектирую и запускаю сайты для бизнеса и частных специалистов.</p>
    <button class="pill" data-contact>Обсудить проект<i><svg><use href="#out"/></svg></i></button>
@@ -79,12 +79,41 @@ if (!location.hash && matchMedia("(prefers-reduced-motion: no-preference)").matc
  <figcaption aria-live="polite">Первый экран</figcaption></figure>
  </div>
 </section>
-<section id="about">
- <div class="face"><img src="assets/sergey.webp" loading="lazy" alt="Сергей Мальцев"></div>
- <div class="wrap bio"><h2>Сергей<br>Мальцев</h2>
- <p>Я дизайнер по образованию. Веду проект сам, поэтому вы обсуждаете задачу с тем, кто рисует макет и пишет код.</p>
- <p>Сначала показываю структуру и дизайн. Потом даю ссылку на тестовый сайт, чтобы вы могли проверить его со своего телефона до запуска.</p>
- <a class="pill" href="https://t.me/mltsv_srg" target="_blank" rel="noopener">Написать мне<i><svg><use href="#tg"/></svg></i></a>
+<section id="about" aria-labelledby="authorName">
+ <div class="author">
+  <div class="authorArt">
+   <div class="authorLines" aria-hidden="true"></div>
+   <h2 id="authorName">Сергей <span>Мальцев</span></h2>
+   <svg class="authorPortrait" viewBox="610 480 740 1020" aria-hidden="true" focusable="false">
+    <defs>
+     <clipPath id="profile">
+      <path d="M621 1500 Q622 1438 634 1381 L651 1312 664 1274 Q661 1241 681 1178 L706 1104 Q710 1083 730 1052 Q700 1017 708 968 Q716 909 748 873 L762 861 Q776 844 786 844 Q785 818 809 790 L819 781 814 761 805 747 804 740 793 729 795 726 788 723 790 719 783 710 784 702 779 699 781 695 777 685 780 679 777 674 783 672 778 666 783 663 781 651 786 646 783 640 789 634 787 626 794 614 791 609 799 603 794 599 804 595 812 583 806 575 820 579 826 569 829 570 838 557 847 551 865 552 869 549 877 543 887 542 896 530 904 527 908 516 917 514 918 508 926 509 928 504 936 507 958 502 968 503 971 500 977 504 983 499 987 503 993 500 1000 504 1003 498 1006 507 1014 505 1019 511 1022 522 1027 528 1032 548 1028 554 Q1042 556 1057 565 L1076 575 Q1093 586 1098 600 L1103 618 Q1105 627 1116 631 L1145 643 Q1167 647 1168 654 Q1171 663 1156 679 L1168 694 Q1174 700 1171 709 Q1180 712 1180 721 L1180 730 C1181 742 1198 748 1193 770 Q1190 789 1170 794 L1134 805 Q1112 818 1128 853 L1164 882 Q1182 897 1191 896 Q1195 908 1176 930 Q1180 953 1198 975 Q1214 1000 1204 1028 Q1201 1040 1181 1055 Q1202 1080 1218 1144 L1268 1266 Q1318 1380 1329 1500 Z"/>
+     </clipPath>
+     <filter id="nightTone" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values=".168 .36 .076 0 .002  .197 .45 .115 0 .019  .243 .51 .16 0 .056  0 0 0 1 0"/>
+     </filter>
+    </defs>
+    <image href="assets/sergey.webp" width="2000" height="1500" clip-path="url(#profile)" filter="url(#nightTone)"/>
+   </svg>
+   <div class="hours">
+    <span>На связи</span>
+    <svg viewBox="0 0 160 60" aria-hidden="true">
+     <defs>
+      <linearGradient id="sunPath"><stop stop-color="#b8e3ff" stop-opacity=".12"/><stop offset=".62" stop-color="#f6fbff"/><stop offset="1" stop-color="#b8e3ff" stop-opacity=".25"/></linearGradient>
+     </defs>
+     <path d="M0 50h160M40 23v33M80 0v56M120 23v33" stroke="#ddf4ff" stroke-opacity=".16" stroke-dasharray="2 4"/>
+     <path d="M1 50C26 50 42 9 80 9S134 50 159 50" stroke="url(#sunPath)" stroke-width="1.5"/>
+     <circle cx="98" cy="12.4" r="3.6" fill="white" stroke="none"/>
+    </svg>
+    <strong>10:00–20:00</strong>
+    <small>по Москве</small>
+   </div>
+  </div>
+  <div class="bio">
+   <p>Я дизайнер по образованию. Сам продумываю структуру сайта, рисую макеты и пишу код.</p>
+   <p>Перед запуском пришлю ссылку, чтобы вы могли проверить сайт на своём телефоне.</p>
+   <a class="pill" href="https://t.me/mltsv_srg" target="_blank" rel="noopener">Написать мне<i><svg><use href="#tg"/></svg></i></a>
+  </div>
  </div>
 </section>
 <section class="questions wrap" id="faq">
