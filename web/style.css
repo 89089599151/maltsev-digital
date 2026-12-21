@@ -449,7 +449,7 @@ dialog .pill i{width:36px;height:36px}
  .hours svg{margin:11% 0 0}
  .bio{position:relative;inset:auto;min-height:0;width:min(calc(100% - var(--gutter)*2),510px);margin:0 auto;padding:10px 0 30px}
  .bio p{max-width:none;font-size:clamp(16px,4.25cqw,19px);line-height:1.46}
- .bio .pill{gap:26px;margin-top:24px}
+ .bio .pill{align-self:flex-start;gap:26px;margin-top:24px}
 }
 @media(forced-colors:active){#authorName{-webkit-text-fill-color:CanvasText}}
 
