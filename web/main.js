@@ -48,7 +48,7 @@ function compute(){
  if(quote.plan!==format.value)format.value=quote.plan;
  $('#minus').disabled=n<=1;$('#plus').disabled=n>=50;
  const limit=tariffs[quote.plan].pages;
- $('#limit').textContent=quote.plan==='start'?'В лендинге одна страница. Для двух и более выберу пакет «Сайт компании».':'В пакете до '+limit+' страниц. Каждая следующая стоит 5 000 ₽.';
+ $('#limit').textContent=quote.plan==='start'?'От двух страниц действует тариф «Сайт компании».':'В пакете до '+limit+' страниц. Каждая следующая стоит 5 000 ₽.';
  all('#options input').forEach(box=>{
   box.disabled=quote.included.includes(box.value);
   box.closest('label').querySelector('small').textContent=box.disabled?'Включено':money(options[box.value][1]);
@@ -65,6 +65,7 @@ function showCalc(){
  pages.value=saved?chosen.pages:({start:1,business:5,premium:10})[format.value];
  all('#options input').forEach(x=>x.checked=!!saved&&chosen.selected.includes(x.value));
  compute();openDialog(calc);
+ $('.costFields').scrollTop=0;
 }
 calc.addEventListener('close',()=>{if(fromBrief){fromBrief=false;if(!brief.open)showBrief()}});
 all('[data-calc]').forEach(b=>b.onclick=showCalc);
@@ -152,13 +153,23 @@ function makeLayer(position){
  }
  const layer=document.createElement('span');
  layer.className='caseLayer '+key;
+ // Keep a still visible until all embedded pages have loaded.
  const mobileView=key==='mobile';
- for(const part of mobileView?['home','services','about']:[key]){
+ const parts=mobileView?['home','services','about']:[key];
+ let pending=parts.length;
+ layer.style.backgroundImage='url("assets/case-'+key+'.webp")';
+ layer.classList.add('loading');
+ for(const part of parts){
   const frame=document.createElement('iframe');
   frame.setAttribute('sandbox','allow-same-origin');
   frame.tabIndex=-1;
   frame.title=name;
   frame.width=mobileView?390:1440;frame.height=mobileView?822:910;
+  frame.onload=()=>{
+   if(--pending)return;
+   layer.classList.remove('loading');
+   layer.style.removeProperty('background-image');
+  };
   frame.srcdoc=views.start+views[part]+'</body></html>';
   layer.append(frame);
  }
@@ -166,7 +177,7 @@ function makeLayer(position){
 }
 function drawCase(box){
  // Keep existing iframes mounted when a neighbouring screen becomes active.
- const positions=box===mini?[-1,0,1]:[0];
+ const positions=box===mini?[0,-1,1]:[0];
  const keep=new Set();
  let current;
  for(const offset of positions){
