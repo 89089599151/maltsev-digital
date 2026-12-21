@@ -137,8 +137,8 @@ let views;
 const scaler=new ResizeObserver(entries=>{
  for(const {target,contentRect} of entries)if(contentRect.width)target.style.setProperty('--scale',contentRect.width/1440);
 });
-function drawCase(box){
- const [key,name]=slides[index];
+function makeLayer(position){
+ const [key,name]=slides[position];
  const layer=document.createElement('span');
  layer.className='caseLayer '+key;
  const mobileView=key==='mobile';
@@ -151,23 +151,39 @@ function drawCase(box){
   frame.srcdoc=views.start+views[part]+'</body></html>';
   layer.append(frame);
  }
- box.replaceChildren(layer);
- box.style.setProperty('--scale',box.getBoundingClientRect().width/1440);
+ return layer;
+}
+function drawCase(box){
+ // Keep existing iframes mounted when a neighbouring screen becomes active.
+ const positions=box===mini?[-1,0,1]:[0];
+ const keep=new Set();
+ let current;
+ for(const offset of positions){
+  const n=(index+offset+slides.length)%slides.length;
+  const layer=box.querySelector('.caseLayer.'+slides[n][0])||makeLayer(n);
+  layer.classList.toggle('before',offset<0);
+  layer.classList.toggle('after',offset>0);
+  if(!offset)current=layer;
+  if(!layer.parentNode)box.append(layer);
+  keep.add(layer);
+ }
+ for(const layer of [...box.children])if(!keep.has(layer))layer.remove();
+ box.style.setProperty('--scale',box.clientWidth/1440);
  scaler.observe(box);
- if(!reduce.matches)layer.animate([{opacity:.3},{opacity:1}],{duration:320});
+ if(!reduce.matches)current.animate([{opacity:.3},{opacity:1}],{duration:320});
 }
 const mini=$('#enlarge .caseScreen'),large=$('#viewer .caseScreen');
 function slide(delta){
  index=(index+delta+slides.length)%slides.length;
  const [,name]=slides[index];
- $('figcaption').textContent=name;
+ $('.caseTitle span').textContent=name;
  $('#counter').textContent=[index+1,slides.length].map(n=>String(n).padStart(2,'0')).join(' / ');
  $('#viewer .gallerybar span').textContent=name;
  drawCase(viewer.open?large:mini);
 }
 all('.prev').forEach(b=>b.onclick=()=>slide(-1));all('.next').forEach(b=>b.onclick=()=>slide(1));
 $('#enlarge').onclick=()=>{openDialog(viewer);slide(0)};
-viewer.onclose=()=>{large.replaceChildren();if(!mini.firstChild?.classList.contains(slides[index][0]))drawCase(mini)};
+viewer.onclose=()=>{large.replaceChildren();drawCase(mini)};
 viewer.onkeydown=e=>{if(e.key==='ArrowRight')slide(1);if(e.key==='ArrowLeft')slide(-1)};
 for(const el of [viewer,$('figure')]){
  let x,y;

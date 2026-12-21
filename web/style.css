@@ -47,7 +47,7 @@ nav a,.write{padding-block:12px}
 .intro p{font-size:clamp(16px,1.35vw,23px);line-height:1.43;letter-spacing:-.018em;color:#d4deea;text-wrap:balance;margin-bottom:clamp(24px,4vh,46px)}
 .pill,.round,.menu{display:inline-flex;align-items:center;justify-content:center;backdrop-filter:blur(18px);background:linear-gradient(110deg,#c1dbf51e,#e2f1ff0f);border:1px solid #bddcff40;border-radius:100px}
 .pill{padding:7px 7px 7px 24px;min-height:58px;gap:26px;font-size:clamp(16px,1.15vw,21px);line-height:1.15;letter-spacing:-.02em;color:white;white-space:nowrap}
-.pill i,#enlarge i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#f2f8ff;color:#061323;transition:transform .5s var(--ease),background .25s}
+.pill i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#f2f8ff;color:#061323;transition:transform .5s var(--ease),background .25s}
 .pill svg{width:21px;height:21px}
 .rate{top:48%;right:0;width:clamp(198px,17vw,310px);display:grid;gap:6px;color:#bfccdb;font-size:clamp(14px,1.04vw,19px);text-wrap:balance}
 .rate b{font-weight:inherit}.rate strong{font-size:clamp(25px,2.35vw,43px);font-weight:400;letter-spacing:-.04em;color:white}
@@ -84,23 +84,18 @@ details[open]>:not(summary){animation:unfold .48s var(--ease)}
 @keyframes unfold{from{opacity:.3;transform:translateY(-6px)}}
 details small{padding-bottom:30px}
 .plans .pill{margin-top:38px}
-.project{background:radial-gradient(ellipse 75% 100% at 65% 100%,#1b75ae 0%,#0e395c 36%,transparent 90%),#03070b;padding:var(--section) 0}
 .projectgrid{display:grid;grid-template-columns:32% 60%;gap:8%;align-items:center}
-.workcopy p{margin:24px 0;font-size:clamp(17px,1.33vw,23px);line-height:1.5;max-width:41ch}
-.gallerybar{display:flex;gap:12px;align-items:center;margin-top:36px}
+.workcopy p{margin:24px 0 0;font-size:clamp(17px,1.33vw,23px);line-height:1.5;max-width:41ch}
+.gallerybar{display:flex;gap:12px;align-items:center}
 .round{width:46px;height:46px}
 .prev svg{transform:rotate(180deg)}
-#counter{margin-left:10px;color:#bed3e9;font-variant-numeric:tabular-nums}
-#enlarge{display:block;width:100%;position:relative;border-radius:18px;padding:8px;background:linear-gradient(140deg,#b7d5e0,#111d2a 13%,#010409 80%,#85b9d5);box-shadow:0 28px 70px -24px #020812a8}
+#counter{position:absolute;bottom:11px;right:124px;pointer-events:none;color:#bed3e9;font-variant-numeric:tabular-nums}
 .caseScreen{display:block;width:100%;aspect-ratio:1440/910;position:relative;overflow:hidden;pointer-events:none;background:#03070b}
-#enlarge .caseScreen{border-radius:11px}
 .caseLayer{position:absolute;inset:0 auto auto 0;width:1440px;height:910px;display:flex;align-items:center;justify-content:center;transform-origin:top left;transform:scale(var(--scale))}
 .caseLayer iframe{border:0;display:block;flex:none;pointer-events:none}
 .caseLayer.mobile{gap:54px;background:radial-gradient(ellipse at 50% 95%,#488bc1,#133c60 46%,#040e1b 92%)}
 .caseLayer.mobile iframe{border-radius:36px;box-shadow:0 0 0 6px #0a1119,0 0 0 7px #bde5ff99,0 30px 60px #01081180}
 
-#enlarge i{position:absolute;bottom:22px;right:22px;background:#101b28;color:white}
-figcaption{margin-top:18px;font-size:16px;text-align:center;color:#e6f4ff}
 
 .questions{padding-block:var(--section) calc(var(--section)*.65);display:grid;grid-template-columns:34% 60%;gap:6%}
 .faqList p{margin:0 30px 28px 0}
@@ -117,7 +112,7 @@ footer button{color:var(--muted);font-size:14px}
 @media(hover:hover){
 nav a:hover,.write:hover,footer a:hover,.contacts a:hover,summary:hover,.choices button:hover,.privacy:hover{color:var(--ice)}
 .pill:hover,.round:hover{border-color:#9dd2ffb3;background-color:#81b8fb25}
-.pill:hover i,#enlarge:hover i{transform:rotate(9deg) scale(1.06);background:#afe0ff;color:#06182c}
+.pill:hover i{transform:rotate(9deg) scale(1.06);background:#afe0ff;color:#06182c}
 .portrait:hover img{transform:scale(1.66)}
 }
 html:has(dialog[open]){overflow:hidden}
@@ -209,11 +204,7 @@ summary{font-size:20px;padding:22px 32px 22px 0;gap:8px}
 summary span{font-size:15px;padding:0;margin:0;color:#a6bad0}
 .plans .pill{margin-top:28px}.workcopy h2 br,.questions h2 br{display:none}
 .workcopy h2,.questions h2{font-size:clamp(34px,10vw,62px)}
-.projectgrid{position:relative;padding-bottom:72px}
-.workcopy p{margin:22px 0}
-.workcopy .gallerybar{position:absolute;bottom:0;left:0;right:0;margin:0;justify-content:center}
-#enlarge{padding:4px;border-radius:12px}#enlarge .caseScreen{border-radius:8px}#enlarge i{right:12px;bottom:12px;height:34px;width:34px}
-figcaption{font-size:14px;margin-top:12px}
+.workcopy p{margin:16px 0 0;font-size:16px}
 
 .questions h2{margin-bottom:28px}.faqList p{margin-right:4px}
 #contacts{padding:calc(var(--section)*.65) 0 var(--section)}.frame{padding:30px 12px;width:100%;margin-bottom:25px}.frame h2{font-size:clamp(26px,8vw,56px)}
@@ -355,7 +346,6 @@ dialog .pill i{width:36px;height:36px}
  radial-gradient(ellipse 35% 28% at 38% 58%,#3497e4c4,transparent),
  radial-gradient(ellipse 28% 5% at 51% 81%,#349cf152,transparent);z-index:-1}
 
-#enlarge{box-shadow:0 35px 75px -24px #000b,0 -8px 80px #378dd931}
 
 #contacts{background:radial-gradient(ellipse 48% 49% at 50% 108%,#e0f6ff 2%,#70c7fc 19%,#186eae 41%,#0a385f99 68%,transparent),
  radial-gradient(ellipse 54% 66% at 50% 70%,#072d4c,transparent)}
@@ -401,7 +391,6 @@ dialog .pill i{width:36px;height:36px}
  .heroContent{gap:12px;padding-bottom:20px}
 }
 /* Author portrait. The contours refer to the unmodified 2000 x 1500 original. */
-.project{margin-bottom:-1px;padding-bottom:calc(var(--section) + 1px);background:radial-gradient(ellipse 52% 48% at 73% 52%,#0c4273ad,transparent),linear-gradient(transparent 46%,#0c395e 100%),var(--base)}
 #about{background:linear-gradient(180deg,#0c395e,#0c395e93 5%,#0c395e32 10%,#0c395e08 15%,transparent 21%,transparent 75%,var(--base) 100%),
  radial-gradient(ellipse 54% 76% at 59% 0%,#c2e5fc,#459dd7 40%,transparent 87%),
  radial-gradient(ellipse 77% 100% at 29% 27%,#227dbc,#135b91 39%,#0a385f 66%,#04192b 90%,#030d17)}
@@ -458,3 +447,40 @@ dialog .pill i{width:36px;height:36px}
  .bio .pill{gap:26px;margin-top:24px}
 }
 @media(forced-colors:active){#authorName{-webkit-text-fill-color:CanvasText}}
+
+/* Portfolio */
+.project{padding:var(--section) 0 calc(var(--section) + 1px);margin-bottom:-1px;
+ background:linear-gradient(transparent 62%,#0c395e),var(--base)}
+.projectgrid{position:relative}
+.workcopy h2{width:fit-content;background:linear-gradient(115deg,#eef8ff 24%,#b5deff 65%,#77b3e4);background-clip:text;color:transparent}
+.project figure{position:relative;min-width:0;isolation:isolate}
+.project figure:before{content:'';position:absolute;inset:-22% -33% -8% -24%;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse 44% 46% at 48% 49%,#65b6ed 1%,#2075b3 42%,#0d4c8080 73%,transparent 100%)}
+#enlarge{display:block;width:100%;cursor:zoom-in;text-align:left}
+.caseStage{display:block;position:relative;margin:0 -16%;padding:12% 20% 15% 16%;pointer-events:none;
+ mask-image:linear-gradient(transparent,#000 16%,#000 82%,transparent),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
+#enlarge .caseScreen{overflow:visible;background:none;transform:perspective(92vw) rotateX(15deg) rotateY(-6deg) rotateZ(-7deg)}
+#enlarge .caseLayer{background-color:var(--base);box-shadow:0 36px 64px -18px #000b}
+#enlarge .caseLayer.before,#enlarge .caseLayer.after{opacity:.52}
+#enlarge .caseLayer.before{bottom:103%;top:auto;transform-origin:bottom left;mask-image:linear-gradient(transparent 73%,#000)}
+#enlarge .caseLayer.after{top:103%;mask-image:linear-gradient(#000,transparent 24%)}
+#enlarge iframe{transform:translateZ(0)}
+#enlarge .mobile iframe{box-shadow:0 12px 40px #0009}
+.caseTitle{display:inline-flex;align-items:center;gap:10px;min-height:46px;color:#ecf7ff;font-size:clamp(16px,1.3vw,20px)}
+.caseTitle svg{width:1em;height:1em;color:#addbff}
+.project .gallerybar{position:absolute;bottom:0;right:0}
+@media(hover:hover){
+ #enlarge:hover .caseTitle{color:var(--ice)}
+}
+@media(max-width:760px){
+ .project figure{margin-top:22px}
+ .project figure:before{inset:-20% -34% -1%}
+ #enlarge .caseScreen{transform:perspective(155vw) rotateX(13deg) rotateY(-5deg) rotateZ(-6deg)}
+ .caseStage{margin:0 -14% 12px;padding:14% 19% 16% 13%}
+ .project .gallerybar{gap:7px}
+ .project .round{width:44px;height:44px}
+ #counter{inset:calc(min(10vw,62px)*.51) 0 auto auto;transform:translateY(-46%);font-size:clamp(13px,3.8vw,16px)}
+ .caseTitle{gap:5px;font-size:15px}
+}
+
+@media(forced-colors:active){.workcopy h2{color:CanvasText}}

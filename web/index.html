@@ -11,7 +11,7 @@
 <title>Maltsev Digital · Дизайн и разработка сайтов под ключ</title>
 <meta name="description" content="Сергей Мальцев, веб-дизайнер и разработчик. Лендинги от 29 000 ₽, сайты для компаний и проекты с 3D. Узнайте стоимость и обсудите задачу напрямую.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=portrait-1">
+<link rel="stylesheet" href="style.css?v=gallery-3">
 <link rel="preload" href="assets/cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 if (!location.hash && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
@@ -72,11 +72,16 @@ if (!location.hash && matchMedia("(prefers-reduced-motion: no-preference)").matc
  <div class="wrap projectgrid">
  <div class="workcopy">
  <h2>Maltsev <br>Digital</h2>
- <p>На первом экране три стеклянные пластины реагируют на движение курсора. Для мобильной версии я связал их движение с прокруткой. В калькуляторе можно выбрать услуги и сразу приложить расчёт к заявке.</p>
- <div class="gallerybar"><button class="round prev" aria-label="Предыдущий экран"><svg><use href="#forward"/></svg></button><button class="round next" aria-label="Следующий экран"><svg><use href="#forward"/></svg></button><span id="counter">01 / 04</span></div>
+ <p>На компьютере стекло следует за курсором, на телефоне реагирует на прокрутку. Расчёт из калькулятора можно отправить вместе с заявкой.</p>
  </div>
- <figure><button id="enlarge" aria-label="Увеличить экран проекта"><span class="caseScreen" inert aria-hidden="true"></span><i><svg><use href="#out"/></svg></i></button>
- <figcaption aria-live="polite">Первый экран</figcaption></figure>
+ <figure>
+  <button id="enlarge" aria-label="Увеличить экран проекта" aria-haspopup="dialog">
+   <span class="caseStage"><span class="caseScreen" inert aria-hidden="true"></span></span>
+   <span class="caseTitle"><span aria-live="polite">Первый экран</span><svg aria-hidden="true"><use href="#out"/></svg></span>
+  </button>
+  <div class="gallerybar"><button class="round prev" aria-label="Предыдущий экран"><svg><use href="#forward"/></svg></button><button class="round next" aria-label="Следующий экран"><svg><use href="#forward"/></svg></button></div>
+ </figure>
+ <span id="counter">01 / 04</span>
  </div>
 </section>
 <section id="about" aria-labelledby="authorName">
@@ -172,5 +177,5 @@ if (!location.hash && matchMedia("(prefers-reduced-motion: no-preference)").matc
 <p>Эти сведения нужны, чтобы ответить вам, подготовить предложение и обсудить договор. Сайт составляет текст в браузере, не хранит заявки и не использует файлы cookie для отслеживания.</p>
 <p>Сообщения обрабатываются по правилам выбранного вами сервиса. Чтобы уточнить или удалить сведения либо отозвать согласие, напишите на <a href="mailto:sergey_maltsev_00@vk.com">sergey_maltsev_00@vk.com</a>.</p></dialog>
 <dialog id="viewer" aria-label="Экран проекта"><span class="caseScreen" inert aria-hidden="true"></span><div class="gallerybar"><button class="round prev" aria-label="Назад"><svg><use href="#forward"/></svg></button><span></span><button class="round next" aria-label="Далее"><svg><use href="#forward"/></svg></button><button class="close round" aria-label="Закрыть"><svg><use href="#cross"/></svg></button></div></dialog>
-<script src="price.js"></script><script src="main.js"></script>
+<script src="price.js"></script><script src="main.js?v=gallery-3"></script>
 </body></html>
