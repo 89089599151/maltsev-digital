@@ -137,8 +137,19 @@ let views;
 const scaler=new ResizeObserver(entries=>{
  for(const {target,contentRect} of entries)if(contentRect.width)target.style.setProperty('--scale',contentRect.width/1440);
 });
+// Phones use flat captures, including the expanded view. A live mobile slide
+// otherwise embeds three documents inside the transformed carousel.
+const stills=matchMedia('(max-width:760px), (pointer:coarse) and (hover:none)');
 function makeLayer(position){
  const [key,name]=slides[position];
+ if(stills.matches){
+  const img=new Image(1296,819);
+  img.className='caseStill still-'+key;
+  img.alt='';
+  img.decoding='async';
+  img.src='assets/case-'+key+'.webp';
+  return img;
+ }
  const layer=document.createElement('span');
  layer.className='caseLayer '+key;
  const mobileView=key==='mobile';
@@ -160,7 +171,7 @@ function drawCase(box){
  let current;
  for(const offset of positions){
   const n=(index+offset+slides.length)%slides.length;
-  const layer=box.querySelector('.caseLayer.'+slides[n][0])||makeLayer(n);
+  const layer=box.querySelector((stills.matches?'.still-':'.caseLayer.')+slides[n][0])||makeLayer(n);
   layer.classList.toggle('before',offset<0);
   layer.classList.toggle('after',offset>0);
   if(!offset)current=layer;
@@ -168,11 +179,21 @@ function drawCase(box){
   keep.add(layer);
  }
  for(const layer of [...box.children])if(!keep.has(layer))layer.remove();
- box.style.setProperty('--scale',box.clientWidth/1440);
- scaler.observe(box);
+ if(!stills.matches){
+  box.style.setProperty('--scale',box.clientWidth/1440);
+  scaler.observe(box);
+ }
  if(!reduce.matches)current.animate([{opacity:.3},{opacity:1}],{duration:320});
 }
 const mini=$('#enlarge .caseScreen'),large=$('#viewer .caseScreen');
+stills.addEventListener('change',()=>{
+ for(const box of [mini,large]){
+  if(!box.firstChild)continue;
+  scaler.unobserve(box);
+  box.replaceChildren();
+  drawCase(box);
+ }
+});
 function slide(delta){
  index=(index+delta+slides.length)%slides.length;
  const [,name]=slides[index];

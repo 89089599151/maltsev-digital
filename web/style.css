@@ -475,12 +475,22 @@ dialog .pill i{width:36px;height:36px}
 @media(max-width:760px){
  .project figure{margin-top:22px}
  .project figure:before{inset:-20% -34% -1%}
- #enlarge .caseScreen{transform:perspective(155vw) rotateX(13deg) rotateY(-5deg) rotateZ(-6deg)}
- .caseStage{margin:0 -14% 12px;padding:14% 19% 16% 13%}
+ .caseStage{margin:0 0 12px;padding:14% 2% 16%}
  .project .gallerybar{gap:7px}
  .project .round{width:44px;height:44px}
  #counter{inset:calc(min(10vw,62px)*.51) 0 auto auto;transform:translateY(-46%);font-size:clamp(13px,3.8vw,16px)}
  .caseTitle{gap:5px;font-size:15px}
 }
 
+/* Keep the main capture independent of masks, nested frames and 3D surfaces. */
+@media(max-width:760px), (pointer:coarse) and (hover:none){
+ .caseStage{mask-image:none}
+ #enlarge .caseScreen{transform:rotate(-6deg) skewX(1deg)}
+ .caseStill{display:block;position:absolute;inset:0;width:100%;height:100%}
+ #enlarge .caseStill{box-shadow:0 12px 28px -12px #010912a6}
+ #enlarge .caseStill:is(.before,.after){height:18%;object-fit:cover;opacity:.46;box-shadow:none}
+ .caseStill.before{top:auto;bottom:103%;object-position:bottom;mask-image:linear-gradient(transparent,black)}
+ .caseStill.after{top:103%;object-position:top;mask-image:linear-gradient(black,transparent)}
+ #enlarge,#viewer .caseScreen{touch-action:pan-y pinch-zoom}
+}
 @media(forced-colors:active){.workcopy h2{color:CanvasText}}
