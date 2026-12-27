@@ -34,55 +34,81 @@ packages.forEach((section,i)=>{
  });
 });
 const calc=$('#calc'),brief=$('#brief'),request=$('#request'),costForm=$('#costForm'),pages=$('#pages'),format=$('#package');
-const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
+const rubles=new Intl.NumberFormat('ru-RU',{useGrouping:'always'});
+const money=n=>rubles.format(n)+' ₽';
+// Keep explicit choices independent from automatic upgrades and included options.
+let requestedPlan=plan;
+const extras=new Set();
 let chosen=null,detailsText='',fromBrief=false;
 for(const [id,[name,val]] of Object.entries(options)){
  const label=document.createElement('label');
  label.innerHTML='<input type="checkbox" name="extra" value="'+id+'"><span>'+name+'</span><small>'+money(val)+'</small>';
  $('#options').append(label);
 }
+const costFields=$('.costFields');
+function indicateMore(){
+ $('#moreOptions').hidden=costFields.scrollHeight-costFields.clientHeight-costFields.scrollTop<12;
+}
+new ResizeObserver(indicateMore).observe(costFields);
+costFields.addEventListener('scroll',indicateMore,{passive:true});
 function compute(){
- let n=Number(pages.value)||1;
- const selection=all('#options input').filter(x=>x.checked).map(x=>x.value);
- const quote=estimate(format.value,n,selection);
- if(quote.plan!==format.value)format.value=quote.plan;
+ const quote=estimate(requestedPlan,Number(pages.value),[...extras]);
+ const n=quote.pages;
+ format.value=quote.plan;
  $('#minus').disabled=n<=1;$('#plus').disabled=n>=50;
  const limit=tariffs[quote.plan].pages;
- $('#limit').textContent=quote.plan==='start'?'От двух страниц действует тариф «Сайт компании».':'В пакете до '+limit+' страниц. Каждая следующая стоит 5 000 ₽.';
+ const auto=quote.plan!==requestedPlan;
+ $('#limit').textContent=quote.plan==='start'?'Со второй страницы — тариф «Сайт компании».':
+  (auto?'Со второй страницы — тариф «Сайт компании». ':'')+'Включено до '+limit+' страниц. Каждая следующая стоит 5 000 ₽.';
  all('#options input').forEach(box=>{
   box.disabled=quote.included.includes(box.value);
+  box.checked=box.disabled||extras.has(box.value);
   box.closest('label').querySelector('small').textContent=box.disabled?'Включено':money(options[box.value][1]);
  });
- $('#time').textContent=n>limit?'Срок уточним':quote.time;
- $('output').textContent='от '+money(quote.cost);
+ quote.duration=n>limit?'Срок уточним':quote.time;
+ $('#time').textContent=quote.duration;
+ $('output').textContent='от '+money(quote.cost);
+ if(calc.open)indicateMore();
  return quote;
 }
+const defaultPages={start:1,business:5,premium:10};
 function showCalc(){
  fromBrief=brief.open;
  if(fromBrief)brief.close();
- const saved=chosen&&(fromBrief||chosen.plan===plan);
- format.value=saved?chosen.plan:plan;
- pages.value=saved?chosen.pages:({start:1,business:5,premium:10})[format.value];
- all('#options input').forEach(x=>x.checked=!!saved&&chosen.selected.includes(x.value));
+ const saved=chosen&&(fromBrief||chosen.requestedPlan===plan);
+ requestedPlan=saved?chosen.requestedPlan:plan;
+ pages.value=saved?chosen.pages:defaultPages[requestedPlan];
+ extras.clear();
+ if(saved)chosen.selected.forEach(id=>extras.add(id));
  compute();openDialog(calc);
- $('.costFields').scrollTop=0;
+ costFields.scrollTop=0;
+ indicateMore();
 }
 calc.addEventListener('close',()=>{if(fromBrief){fromBrief=false;if(!brief.open)showBrief()}});
 all('[data-calc]').forEach(b=>b.onclick=showCalc);
-format.onchange=()=>{pages.value=({start:1,business:5,premium:10})[format.value];compute()};
-costForm.addEventListener('input',e=>{if(e.target!==format)compute()});
-pages.onchange=()=>{pages.value=compute().pages;compute()};
+format.onchange=()=>{requestedPlan=format.value;pages.value=defaultPages[requestedPlan];compute()};
+costForm.addEventListener('input',({target})=>{
+ if(target===format)return;
+ if(target.name==='extra'){
+  if(target.checked)extras.add(target.value);else extras.delete(target.value);
+ }
+ compute();
+});
+pages.onchange=()=>{pages.value=compute().pages};
 $('#minus').onclick=()=>{pages.stepDown();compute()};$('#plus').onclick=()=>{pages.stepUp();compute()};
 costForm.onsubmit=e=>{
- e.preventDefault();chosen=compute();fromBrief=false;calc.close();
- detailsText=chosen.name+' · '+chosen.pages+' стр. · от '+money(chosen.cost);
+ e.preventDefault();chosen={...compute(),requestedPlan};fromBrief=false;calc.close();
+ detailsText=chosen.name+' · '+chosen.pages+' стр. · от '+money(chosen.cost)+'\n'+chosen.duration;
  if(chosen.selected.length) detailsText+='\nДополнительно: '+chosen.selected.map(id=>options[id][0]).join(', ');
  $('#removeCost').hidden=false;
- $('#addCost').textContent='Изменить расчёт · от '+money(chosen.cost);
+ $('#estimateInfo').textContent=detailsText;
+ $('#estimateInfo').hidden=false;
+ $('#addCost').textContent='Изменить расчёт';
  showBrief();
 };
 $('#removeCost').onclick=()=>{
- chosen=null;detailsText='';$('#removeCost').hidden=true;$('#addCost').textContent='Добавить расчёт';$('#addCost').focus()
+ chosen=null;detailsText='';$('#estimateInfo').hidden=true;$('#estimateInfo').textContent='';
+ $('#removeCost').hidden=true;$('#addCost').textContent='Добавить расчёт';$('#addCost').focus()
 };
 function showBrief(){
  $('#ready').hidden=true;request.hidden=false;$('#briefHead').textContent='Обсудить проект';
@@ -97,9 +123,16 @@ request.onsubmit=e=>{
  for(let field of fields){
   if(!field.value.trim()){field.setCustomValidity('Заполните это поле');field.reportValidity();return}
  }
- const reply=request.elements.reply;
- if(!/^(?:@?[a-zA-Z][a-zA-Z0-9_]{3,31}|[^\s@]+@[^\s@]+\.[^\s@]+|\+?[\d\s()\-]{7,26})$/.test(reply.value.trim())||(/^[\d\s()+-]+$/.test(reply.value.trim())&&reply.value.replace(/\D/g,'').length<7)){reply.setCustomValidity('Укажите логин, телефон или почту');reply.reportValidity();return}
- const [name,contact,task]=fields.map(x=>x.value.trim());
+ const [name,rawContact,task]=fields.map(x=>x.value.trim());
+ const contact=rawContact.replace(/^(?:https?:\/\/)?t\.me\/([a-z][a-z0-9_]{3,31})\/?$/i,'@$1');
+ const phone=/^\+?[\d\s()-]+$/.test(contact)&&/^\d{7,15}$/.test(contact.replace(/\D/g,''));
+ const telegram=/^@?[a-z][a-z0-9_]{3,31}$/i.test(contact);
+ const email=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+ if(!phone&&!telegram&&!email){
+  const reply=request.elements.reply;
+  reply.setCustomValidity('Введите @логин, ссылку t.me, почту или телефон с кодом страны.');
+  reply.reportValidity();return;
+ }
  const msg=['Здравствуйте, Сергей! Меня зовут '+name+'.',task,detailsText,'Связаться со мной: '+contact].filter(Boolean).join('\n\n');
  const links=makeLinks(msg);
  $('#ready textarea').value=msg;$('#openTG').href=links.tg;$('#openMail').href=links.mail;
@@ -117,110 +150,78 @@ const viewer=$('#viewer'), slides=[
  ['home','Первый экран'],['mobile','Мобильная версия'],['services','Услуги и цены'],['calc','Расчёт стоимости']
 ];
 let index=0;
-// Snapshot only the sections used by the case, before visitors interact with the form.
-function section(selector){
- const el=$(selector).cloneNode(true);
- el.querySelectorAll('img').forEach(img=>img.loading='eager');
- el.querySelectorAll('[style]').forEach(node=>{if(!node.closest('.stars'))node.removeAttribute('style')});
- return el.outerHTML;
-}
-function caseContent(){
- compute();
- const heroView=section('header')+section('.hero'),servicesView=section('#services');
- const calcView=calc.cloneNode(true);
- calcView.setAttribute('open','');
- const style=$('head style,head link[rel="stylesheet"]').outerHTML;
- const start='<!doctype html><html lang="ru"><head><meta charset="utf-8">'+style+
- '<style>html,body{scrollbar-gutter:auto;overflow:hidden;height:100%;scroll-behavior:auto}body{display:grid;align-content:center}*{transition:none!important}details[open]>* ,dialog[open]{animation:none!important}#calc{position:fixed;inset:0;margin:auto;box-shadow:0 0 0 200vw #030911bd}body:has(#calc) .services{filter:blur(7px)}@media(max-width:760px){.services{padding:10px 0}.object{width:53vw}.plans summary{padding-block:15px}.plans .pill{margin-top:20px}#about{min-height:100vh}}</style></head><body inert>'+section('.symbols');
- return {start,home:heroView,services:servicesView,calc:servicesView+calcView.outerHTML,about:section('#about')};
-}
-let views;
-const scaler=new ResizeObserver(entries=>{
- for(const {target,contentRect} of entries)if(contentRect.width)target.style.setProperty('--scale',contentRect.width/1440);
-});
-// Phones use flat captures, including the expanded view. A live mobile slide
-// otherwise embeds three documents inside the transformed carousel.
-const stills=matchMedia('(max-width:760px), (pointer:coarse) and (hover:none)');
+const mini=$('#enlarge .caseScreen'),large=$('#viewer .caseScreen');
+const notes=all('.workcopy p span');
 function makeLayer(position){
  const [key,name]=slides[position];
- if(stills.matches){
-  const img=new Image(1296,819);
-  img.className='caseStill still-'+key;
-  img.alt='';
-  img.decoding='async';
-  img.src='assets/case-'+key+'.webp';
-  return img;
- }
- const layer=document.createElement('span');
- layer.className='caseLayer '+key;
- // Keep a still visible until all embedded pages have loaded.
- const mobileView=key==='mobile';
- const parts=mobileView?['home','services','about']:[key];
- let pending=parts.length;
- layer.style.backgroundImage='url("assets/case-'+key+'.webp")';
- layer.classList.add('loading');
- for(const part of parts){
-  const frame=document.createElement('iframe');
-  frame.setAttribute('sandbox','allow-same-origin');
-  frame.tabIndex=-1;
-  frame.title=name;
-  frame.width=mobileView?390:1440;frame.height=mobileView?822:910;
-  frame.onload=()=>{
-   if(--pending)return;
-   layer.classList.remove('loading');
-   layer.style.removeProperty('background-image');
-  };
-  frame.srcdoc=views.start+views[part]+'</body></html>';
-  layer.append(frame);
- }
- return layer;
+ const img=new Image(1728,1092);
+ img.className='caseStill';
+ img.dataset.screen=key;
+ img.alt=name;
+ img.decoding='async';
+ img.src='assets/case-'+key+'.webp?v=clarity-2';
+ return img;
 }
 function drawCase(box){
- // Keep existing iframes mounted when a neighbouring screen becomes active.
+ // The two faded edges in the tilted preview use the neighbouring screenshots.
  const positions=box===mini?[0,-1,1]:[0];
  const keep=new Set();
- let current;
  for(const offset of positions){
   const n=(index+offset+slides.length)%slides.length;
-  const layer=box.querySelector((stills.matches?'.still-':'.caseLayer.')+slides[n][0])||makeLayer(n);
+  const layer=box.querySelector('[data-screen="'+slides[n][0]+'"]')||makeLayer(n);
   layer.classList.toggle('before',offset<0);
   layer.classList.toggle('after',offset>0);
-  if(!offset)current=layer;
   if(!layer.parentNode)box.append(layer);
   keep.add(layer);
+  if(!offset&&!reduce.matches)layer.animate([{opacity:.4},{opacity:1}],{duration:260});
  }
  for(const layer of [...box.children])if(!keep.has(layer))layer.remove();
- if(!stills.matches){
-  box.style.setProperty('--scale',box.clientWidth/1440);
-  scaler.observe(box);
- }
- if(!reduce.matches)current.animate([{opacity:.3},{opacity:1}],{duration:320});
 }
-const mini=$('#enlarge .caseScreen'),large=$('#viewer .caseScreen');
-stills.addEventListener('change',()=>{
- for(const box of [mini,large]){
-  if(!box.firstChild)continue;
-  scaler.unobserve(box);
-  box.replaceChildren();
-  drawCase(box);
- }
-});
+const zoomButton=$('#zoom');
+function setZoom(zoomed,x=.5,y=.5){
+ viewer.classList.toggle('zoomed',zoomed);
+ zoomButton.title=zoomed?'Показать целиком':'Приблизить';
+ zoomButton.setAttribute('aria-label',zoomButton.title);
+ large.scrollLeft=large.scrollWidth*x-large.clientWidth/2;
+ large.scrollTop=large.scrollHeight*y-large.clientHeight/2;
+}
 function slide(delta){
  index=(index+delta+slides.length)%slides.length;
  const [,name]=slides[index];
+ notes.forEach((note,i)=>note.setAttribute('aria-hidden',String(i!==index)));
  $('.caseTitle span').textContent=name;
+ $('#enlarge').setAttribute('aria-label','Увеличить экран проекта «'+name+'»');
  $('#counter').textContent=[index+1,slides.length].map(n=>String(n).padStart(2,'0')).join(' / ');
- $('#viewer .gallerybar span').textContent=name;
- drawCase(viewer.open?large:mini);
+ if(viewer.open){
+  $('#viewer .gallerybar span').textContent=name;
+  drawCase(large);
+  setZoom(false);
+ }else drawCase(mini);
 }
 all('.prev').forEach(b=>b.onclick=()=>slide(-1));all('.next').forEach(b=>b.onclick=()=>slide(1));
 $('#enlarge').onclick=()=>{openDialog(viewer);slide(0)};
-viewer.onclose=()=>{large.replaceChildren();drawCase(mini)};
-viewer.onkeydown=e=>{if(e.key==='ArrowRight')slide(1);if(e.key==='ArrowLeft')slide(-1)};
-for(const el of [viewer,$('figure')]){
- let x,y;
- el.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
- el.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>55&&Math.abs(dy)<45)slide(dx>0?-1:1)},{passive:true});
+viewer.onclose=()=>{setZoom(false);large.replaceChildren();drawCase(mini)};
+zoomButton.onclick=()=>setZoom(!viewer.classList.contains('zoomed'));
+large.onclick=e=>{
+ const rect=large.getBoundingClientRect();
+ setZoom(!viewer.classList.contains('zoomed'),(e.clientX-rect.left)/rect.width,(e.clientY-rect.top)/rect.height);
+};
+viewer.onkeydown=e=>{
+ if(e.target===large&&viewer.classList.contains('zoomed'))return;
+ if(e.key==='ArrowRight')slide(1);
+ if(e.key==='ArrowLeft')slide(-1);
+};
+for(const el of [large,$('figure')]){
+ let start;
+ el.addEventListener('touchstart',e=>{
+  start=e.touches.length===1&&!viewer.classList.contains('zoomed')?e.touches[0]:null;
+ },{passive:true});
+ el.addEventListener('touchend',e=>{
+  if(!start)return;
+  const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+  if(Math.abs(dx)>55&&Math.abs(dy)<45)slide(dx>0?-1:1);
+  start=null;
+ },{passive:true});
 }
 let seed=424;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
 all('.stars').forEach(el=>{
@@ -251,8 +252,7 @@ addEventListener('scroll',()=>{if(visible&&!reduce.matches)queue()},{passive:tru
 reduce.addEventListener('change',queue);
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;floater.style.animationPlayState=visible?'running':'paused';queue()}).observe(hero);
 if(!reduce.matches)sheets.forEach((item,i)=>item.animate([{transform:'translate('+(i-1)*38+'px,'+(i-1)*26+'px) rotate('+(i-1)*8+'deg)'},{transform:'none'}],{duration:1300,easing:'cubic-bezier(.16,1,.3,1)'}));
-views=caseContent();
-// The heading is always present for screen readers and for the static case preview.
+// The heading remains available to screen readers during the visual reveal.
 async function typeHeading(){
  const root=document.documentElement;
  if(!root.classList.contains('typing'))return;

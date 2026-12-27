@@ -11,7 +11,7 @@
 <title>Maltsev Digital · Дизайн и разработка сайтов под ключ</title>
 <meta name="description" content="Сергей Мальцев, веб-дизайнер и разработчик. Лендинги от 29 000 ₽, сайты для компаний и проекты с 3D. Узнайте стоимость и обсудите задачу напрямую.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=finish-1">
+<link rel="stylesheet" href="style.css?v=clarity-2">
 <link rel="preload" href="assets/cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 if (!location.hash && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
@@ -46,7 +46,7 @@ if (!location.hash && matchMedia("(prefers-reduced-motion: no-preference)").matc
   <div class="intro"><p>Я Сергей Мальцев. Проектирую и запускаю сайты для бизнеса и частных специалистов.</p>
    <button class="pill" data-contact>Обсудить проект<i><svg><use href="#out"/></svg></i></button>
   </div>
-  <a class="rate" href="#services"><span class="leader"></span><strong>от 29 000 ₽</strong><span><b>Лендинг за </b>7&#8288;–&#8288;10 рабочих дней</span></a>
+  <a class="rate" href="#services"><span class="leader"></span><strong><span class="rateFormat">Лендинг </span>от 29 000 ₽</strong><span><b>Лендинг за </b>7&#8288;–&#8288;10 рабочих дней</span></a>
   <a class="portrait" href="#about" aria-label="Обо мне, Сергей Мальцев"><div class="portraitPhoto"><img src="assets/sergey.webp" alt=""></div><span>Обо мне <svg><use href="#out"/></svg></span></a>
   <a class="down" href="#services" aria-label="Прокрутить к услугам"><svg><use href="#forward"/></svg></a>
  </div>
@@ -72,7 +72,12 @@ if (!location.hash && matchMedia("(prefers-reduced-motion: no-preference)").matc
  <div class="wrap projectgrid">
  <div class="workcopy">
  <h2>Maltsev <br>Digital</h2>
- <p>На компьютере стекло следует за курсором, на телефоне реагирует на прокрутку. Расчёт из калькулятора можно отправить вместе с заявкой.</p>
+ <p aria-live="polite">
+  <span>Цену и&nbsp;срок я вынес на первый экран своего сайта. Нажатие на цену ведёт к&nbsp;описанию всех трёх тарифов.</span>
+  <span aria-hidden="true">На телефоне кнопка «Обсудить проект» стоит внизу экрана. До неё удобно дотянуться большим пальцем.</span>
+  <span aria-hidden="true">Раскройте тариф, чтобы узнать сроки и&nbsp;условия правок. Калькулятор откроется с&nbsp;тем вариантом, который вы выбрали.</span>
+  <span aria-hidden="true">Лендинг стоит от&nbsp;29&nbsp;000&nbsp;₽, с&nbsp;текстами&nbsp;— от&nbsp;41&nbsp;000&nbsp;₽. Расчёт можно приложить к&nbsp;сообщению одним нажатием.</span>
+ </p>
  </div>
  <figure>
   <button id="enlarge" aria-label="Увеличить экран проекта" aria-haspopup="dialog">
@@ -108,7 +113,7 @@ if (!location.hash && matchMedia("(prefers-reduced-motion: no-preference)").matc
     <image href="assets/sergey.webp" width="2000" height="1500" mask="url(#profile)" filter="url(#nightTone)"/>
    </svg>
    <div class="hours">
-    <span>На связи</span>
+    <span>Часы связи</span>
     <svg viewBox="0 0 160 60" aria-hidden="true">
      <defs>
       <linearGradient id="sunPath"><stop stop-color="#b8e3ff" stop-opacity=".12"/><stop offset=".62" stop-color="#f6fbff"/><stop offset="1" stop-color="#b8e3ff" stop-opacity=".25"/></linearGradient>
@@ -144,7 +149,7 @@ if (!location.hash && matchMedia("(prefers-reduced-motion: no-preference)").matc
  <div class="wrap contact">
  <div class="frame"><span class="star"></span><h2>Обсудим ваш сайт?</h2><span class="star"></span></div>
  <p>Я на связи каждый день с 10:00 до 20:00 по Москве. <br>В это время отвечу в течение 15 минут.</p>
- <button class="pill" data-contact>Оставить заявку<i><svg><use href="#out"/></svg></i></button>
+ <button class="pill" data-contact>Рассказать о задаче<i><svg><use href="#out"/></svg></i></button>
  <div class="contacts"><a href="https://t.me/mltsv_srg" target="_blank" rel="noopener">@mltsv_srg</a><a href="mailto:sergey_maltsev_00@vk.com">sergey_maltsev_00@vk.com</a></div>
  </div>
 </section>
@@ -157,27 +162,28 @@ if (!location.hash && matchMedia("(prefers-reduced-motion: no-preference)").matc
  <div class="costFields">
  <label for="package">Формат сайта</label>
  <select id="package" name="plan"><option value="start">Лендинг</option><option value="business">Сайт компании</option><option value="premium">Индивидуальный сайт</option></select>
- <div class="count"><label for="pages">Страниц</label><div><button type="button" aria-label="Уменьшить" id="minus">−</button><input id="pages" name="pages" aria-label="Количество страниц" type="number" inputmode="numeric" min="1" max="50" value="1" required><button type="button" aria-label="Увеличить" id="plus">+</button></div></div>
- <small id="limit"></small>
- <fieldset><legend>Дополнительно</legend><div id="options"></div></fieldset>
+ <div class="count"><label for="pages">Страниц</label><div><button type="button" aria-label="Уменьшить" id="minus">−</button><input id="pages" name="pages" aria-describedby="limit" aria-label="Количество страниц" type="number" inputmode="numeric" min="1" max="50" value="1" required><button type="button" aria-label="Увеличить" id="plus">+</button></div></div>
+ <small id="limit" aria-live="polite"></small>
+ <fieldset><legend>Дополнительно <span id="moreOptions" hidden aria-hidden="true">Листайте ↓</span></legend><div id="options"></div></fieldset>
  </div>
  <div class="totalBlock"><div class="total"><output aria-live="polite"></output><span id="time"></span></div>
  <small>Предварительная сумма. Итог и срок зафиксируем в договоре.</small>
- <button class="pill" type="submit">К заявке<i><svg><use href="#forward"/></svg></i></button></div>
+ <button class="pill" type="submit">Приложить к заявке<i><svg><use href="#forward"/></svg></i></button></div>
  </form>
 </dialog>
 <dialog id="brief" aria-labelledby="briefHead">
  <div class="dialogHead"><h2 id="briefHead">Обсудить проект</h2><button class="close round" aria-label="Закрыть"><svg><use href="#cross"/></svg></button></div>
  <form method="post" id="request">
- <button type="button" id="addCost" data-calc>Добавить расчёт</button><button type="button" id="removeCost" hidden>Убрать расчёт</button>
+ <small class="formNote">Сайт составит сообщение. Вы отправите его сами в Telegram или по почте.</small>
+ <div class="estimate"><p id="estimateInfo" hidden></p>
+ <button type="button" id="addCost" data-calc>Добавить расчёт</button><button type="button" id="removeCost" hidden>Убрать расчёт</button></div>
  <label>Ваше имя<input name="person" autocomplete="name" maxlength="60" placeholder="Как к вам обращаться?" required></label>
- <label>Как с вами связаться<input name="reply" autocomplete="off" autocapitalize="off" maxlength="100" placeholder="@логин, почта или телефон" required></label>
+ <label>Как с вами связаться<input name="reply" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="@логин, почта или телефон" required></label>
  <label>Расскажите о задаче<textarea name="task" required rows="3" maxlength="600" placeholder="Чем вы занимаетесь и какой сайт нужен?"></textarea></label>
  <label class="agree"><input type="checkbox" name="agree" required><span>Соглашаюсь на <button type="button" class="privacy">обработку данных</button> для ответа на заявку.</span></label>
  <button class="pill">Подготовить сообщение<i><svg><use href="#forward"/></svg></i></button>
- <small>Вы сами отправите его в Telegram или по почте.</small>
  </form>
- <div id="ready" hidden><p>Проверьте текст и выберите, где отправить сообщение.</p><textarea readonly aria-label="Текст сообщения" rows="7"></textarea>
+ <div id="ready" hidden><p>Проверьте текст, откройте Telegram или почту и нажмите «Отправить».</p><textarea readonly aria-label="Текст сообщения" rows="7"></textarea>
  <div class="choices"><a id="openTG" class="pill" target="_blank" rel="noopener">В Telegram<i><svg><use href="#tg"/></svg></i></a><a id="openMail" class="pill">По почте<i><svg><use href="#out"/></svg></i></a></div>
  <div class="choices"><button id="copy">Скопировать текст</button><button id="back">Изменить</button></div><small role="status" id="feedback"></small></div>
 </dialog>
@@ -185,6 +191,8 @@ if (!location.hash && matchMedia("(prefers-reduced-motion: no-preference)").matc
 <p>Оператор персональных данных Сергей Мальцев получает ваше имя, контакт и описание проекта только после того, как вы сами отправите сообщение через Telegram или почтовое приложение.</p>
 <p>Эти сведения нужны, чтобы ответить вам, подготовить предложение и обсудить договор. Сайт составляет текст в браузере, не хранит заявки и не использует файлы cookie для отслеживания.</p>
 <p>Сообщения обрабатываются по правилам выбранного вами сервиса. Чтобы уточнить или удалить сведения либо отозвать согласие, напишите на <a href="mailto:sergey_maltsev_00@vk.com">sergey_maltsev_00@vk.com</a>.</p></dialog>
-<dialog id="viewer" aria-label="Экран проекта"><span class="caseScreen" inert aria-hidden="true"></span><div class="gallerybar"><button class="round prev" aria-label="Назад"><svg><use href="#forward"/></svg></button><span></span><button class="round next" aria-label="Далее"><svg><use href="#forward"/></svg></button><button class="close round" aria-label="Закрыть"><svg><use href="#cross"/></svg></button></div></dialog>
-<script src="price.js"></script><script src="main.js?v=finish-1"></script>
+<dialog id="viewer" aria-label="Экран проекта"><div class="caseScreen" tabindex="0" role="group" aria-label="Просмотр снимка"></div><div class="gallerybar"><button class="round prev" aria-label="Назад"><svg><use href="#forward"/></svg></button><span aria-live="polite"></span><button class="round next" aria-label="Далее"><svg><use href="#forward"/></svg></button>
+ <button class="round" id="zoom" aria-label="Приблизить" title="Приблизить"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="zoomPlus" d="M10 7v6"/></svg></button>
+ <button class="close round" aria-label="Закрыть"><svg><use href="#cross"/></svg></button></div></dialog>
+<script src="price.js?v=clarity-2"></script><script src="main.js?v=clarity-2"></script>
 </body></html>
