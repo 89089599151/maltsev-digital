@@ -160,7 +160,7 @@ function makeLayer(position){
  img.dataset.screen=key;
  img.alt=name;
  img.decoding='async';
- img.src='assets/case-'+key+'.webp?v=optics-1';
+ img.src='assets/case-'+key+'.webp?v='+(key==='home'?'portrait-1':'optics-1');
  return img;
 }
 function drawCase(box){
