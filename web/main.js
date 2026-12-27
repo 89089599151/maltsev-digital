@@ -98,7 +98,8 @@ pages.onchange=()=>{pages.value=compute().pages};
 $('#minus').onclick=()=>{pages.stepDown();compute()};$('#plus').onclick=()=>{pages.stepUp();compute()};
 costForm.onsubmit=e=>{
  e.preventDefault();chosen={...compute(),requestedPlan};fromBrief=false;calc.close();
- detailsText=chosen.name+' · '+chosen.pages+' стр. · от '+money(chosen.cost)+'\n'+chosen.duration;
+ const timing=chosen.duration===chosen.time?'Срок '+chosen.time:chosen.duration;
+ detailsText=chosen.name+', '+chosen.pages+' стр.\nСтоимость от '+money(chosen.cost)+'\n'+timing;
  if(chosen.selected.length) detailsText+='\nДополнительно: '+chosen.selected.map(id=>options[id][0]).join(', ');
  $('#removeCost').hidden=false;
  $('#estimateInfo').textContent=detailsText;
@@ -159,7 +160,7 @@ function makeLayer(position){
  img.dataset.screen=key;
  img.alt=name;
  img.decoding='async';
- img.src='assets/case-'+key+'.webp?v=clarity-2';
+ img.src='assets/case-'+key+'.webp?v=optics-1';
  return img;
 }
 function drawCase(box){
